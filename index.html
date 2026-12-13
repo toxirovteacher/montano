@@ -1726,8 +1726,17 @@ function vHome(){const L=lookBy('coat'),cfg=lcfg('coat'),tt=totals(lookLines('co
 /* ================= MOTION LIFECYCLE ================= */
 const MOTION={wipe:true};
 let lenis=null,ctx=null,lensRaf=0,lensIdle=null,wiping=false,shownHash=null;
-function startLenis(){if(RM()||lenis||typeof Lenis==='undefined')return;lenis=new Lenis({lerp:.11});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(tm=>lenis.raf(tm*1000));gsap.ticker.lagSmoothing(0)}
-const toY=y=>{if(lenis)lenis.scrollTo(y,{immediate:true,force:true});else scrollTo(0,y)};
+/* smooth scrolling only where a mouse or trackpad is used; phones keep their native momentum scrolling */
+function startLenis(){if(typeof ScrollTrigger!=='undefined'){ScrollTrigger.config({ignoreMobileResize:true});if(ScrollTrigger.clearScrollMemory)ScrollTrigger.clearScrollMemory('manual')}
+ if(RM()||lenis||typeof Lenis==='undefined'||matchMedia('(pointer:coarse)').matches)return;lenis=new Lenis({lerp:.11});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(tm=>lenis.raf(tm*1000));gsap.ticker.lagSmoothing(0)}
+/* Scroll position after a page change. Mobile Safari reports scroll late, so ScrollTrigger's refresh (or the browser) can put the old
+   offset back after the new one is set; the wanted position is re-applied for a moment unless the visitor starts scrolling. */
+let wantY=null,wantId=0,navPending=false;const GATE_OFF=()=>LS.get('montano-gate-off',1);
+const rawY=y=>{if(lenis)lenis.scrollTo(y,{immediate:true,force:true});else{window.scrollTo(0,y);document.documentElement.scrollTop=y;document.body.scrollTop=y}};
+const holdY=()=>{if(wantY!=null&&Math.abs(scrollY-wantY)>2)rawY(wantY)};
+function toY(y,hold){rawY(y);if(!hold)return;wantY=y;const id=++wantId;
+ requestAnimationFrame(()=>{holdY();requestAnimationFrame(holdY)});[90,200,360,520].forEach(ms=>setTimeout(()=>{if(id===wantId)holdY()},ms));setTimeout(()=>{if(id===wantId)wantY=null},600)}
+['touchstart','wheel','keydown'].forEach(e=>addEventListener(e,()=>{wantY=null},{passive:true}));
 const toEl=el=>{if(lenis)lenis.scrollTo(el,{offset:-innerHeight/3,duration:.7});else el.scrollIntoView({block:'center',behavior:RM()?'auto':'smooth'})};
 function initLens(){const w=$('#hwin');cancelAnimationFrame(lensRaf);lensRaf=0;if(lensIdle){lensIdle.kill();lensIdle=null}if(!w||RM())return;
  const st={x:50,y:38,tx:50,ty:38,live:false},o={a:0};
@@ -1772,16 +1781,17 @@ function pageIn(){
  gsap.from('.compare5 h1,.two span, .ph1 h1:not(.two), .pp h1, .lk-side h1, .co-f h1, .st-tx h1, .mg h1',{yPercent:55,opacity:0,duration:.95,ease:'power4.out',stagger:.09,clearProps:'transform,opacity'});
  gsap.from(' .duel5, #gridwrap .card, .lcards .lcard, .lk-row, .lk-ph, .gal, .st-ph, .phone, .co-s, .sty-b',{y:44,opacity:0,duration:.85,ease:'power3.out',stagger:.05,delay:.12,clearProps:'transform,opacity'})}
 /* everything created here is reverted on the next call, so timelines and ScrollTriggers never pile up */
-function motion(r,nav){if(ctx){ctx.revert();ctx=null}cancelAnimationFrame(lensRaf);lensRaf=0;if(lensIdle){lensIdle.kill();lensIdle=null}document.body.classList.remove('lt');
+function motionOff(){if(ctx){ctx.revert();ctx=null}}
+function motion(r,nav){motionOff();cancelAnimationFrame(lensRaf);lensRaf=0;if(lensIdle){lensIdle.kill();lensIdle=null}document.body.classList.remove('lt');
  if(RM()||typeof gsap==='undefined'){$$('.rv').forEach(e=>e.classList.add('in'));return}
  ctx=gsap.context(()=>{if(r.a==='')homeScenes();else if(nav)pageIn();
   if($('.vft h2'))gsap.from('.vft h2 span',{yPercent:70,opacity:0,duration:1,ease:'power4.out',stagger:.1,scrollTrigger:{trigger:'.vft',start:'top 75%'}})});
- if(r.a==='')initLens();requestAnimationFrame(()=>ScrollTrigger.refresh())}
+ if(r.a==='')initLens();if(ScrollTrigger.clearScrollMemory)ScrollTrigger.clearScrollMemory('manual');requestAnimationFrame(()=>{ScrollTrigger.refresh();holdY()})}
 /* gold wipe between pages; the page is swapped while the wipe covers the screen */
-function go(){if(!$('#gate').hidden){gateToken++;gateExit?.kill();gateDone()}if(RM()||!MOTION.wipe||typeof gsap==='undefined'){onHash();shownHash=location.hash;if(parse().a==='')gate();return}
- if(wiping)return;wiping=true;const w=$('#wipe');
- gsap.timeline({onComplete(){wiping=false;if(location.hash!==shownHash)go()}}).set(w,{transformOrigin:'50% 100%'}).to(w,{scaleY:1,duration:.34,ease:'power3.inOut'})
-  .add(()=>{onHash();shownHash=location.hash;if(parse().a==='')gate()}).set(w,{transformOrigin:'50% 0%'}).to(w,{scaleY:0,duration:.46,ease:'power3.inOut'},'+=.04')}
+function go(){if(!$('#gate').hidden){gateToken++;gateExit?.kill();gateDone()}if(RM()||!MOTION.wipe||typeof gsap==='undefined'){onHash();shownHash=location.hash;if(parse().a===''){if(GATE_OFF())heroIn();else gate()}return}
+ if(wiping){navPending=true;return}wiping=true;const w=$('#wipe');
+ gsap.timeline({onComplete(){wiping=false;if(navPending||location.hash!==shownHash){navPending=false;go()}}}).set(w,{transformOrigin:'50% 100%'}).to(w,{scaleY:1,duration:.34,ease:'power3.inOut'})
+  .add(()=>{onHash();shownHash=location.hash;if(parse().a===''){if(GATE_OFF())heroIn();else gate()}}).set(w,{transformOrigin:'50% 0%'}).to(w,{scaleY:0,duration:.46,ease:'power3.inOut'},'+=.04')}
 function initCursor(){if(RM()||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const c=$('#cur'),l=$('#curl');let x0=-100,y0=-100,tx=-100,ty=-100,run=false;
  const f=()=>{x0+=(tx-x0)*.22;y0+=(ty-y0)*.22;c.style.transform=`translate(${x0.toFixed(1)}px,${y0.toFixed(1)}px)`;if(Math.abs(tx-x0)+Math.abs(ty-y0)>.4)requestAnimationFrame(f);else run=false};
  addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;const el=e.target.closest&&e.target.closest('[data-cur]');c.classList.toggle('lab',!!el);if(el)l.textContent=el.dataset.cur;if(!run){run=true;requestAnimationFrame(f)}},{passive:true})}
@@ -1837,10 +1847,11 @@ function chrome(){const r=parse(),n=cartCount(),on=a=>(a==='catalog'&&(r.a==='ca
  $('#tab').innerHTML=[['catalog','grid'],['looks','look'],['store','store'],['saved','heart']].map(([a,i])=>`<a href="#/${a}"${on(a)?' aria-current="page"':''}>${ic(i)}<span>${t(a==='saved'?'savedS':a)}</span></a>`).join('')+
  `<button data-a="cart" aria-label="${t('cart')}${n?': '+n:''}">${ic('bag')}<span>${t('cart')}</span><i${n?'':' hidden'}>${n}</i></button>`}
 function render(o){o=o||{};const r=parse(),v=Object.prototype.hasOwnProperty.call(VIEWS,r.a)?VIEWS[r.a]:vNotFound,y=scrollY,app=$('#app');
+ motionOff(); /* the old page's animations and ScrollTriggers go before its DOM does */
  document.body.dataset.r=r.a||'home';document.body.classList.toggle('rd',DARK.includes(r.a));
  app.innerHTML=v(r.b);chrome();document.title=titleFor(r);
  if(r.a==='p'){initGallery();const p=by(r.b);if(p&&!o.keep){S.recent=[p.id,...S.recent.filter(x=>x!==p.id)].slice(0,8);save()}}
- toY(o.keep?y:(o.restore||0));motion(r,!o.keep)}
+ toY(o.keep?y:(o.restore||0),!o.keep);motion(r,!o.keep)}
 function onHash(){const r=parse();
  if(prev.a==='look'&&['fit','compare','p'].includes(r.a))return5={id:prev.b,y:scrollY};if(prev.a==='catalog'&&r.a==='p')catY=scrollY;
  const restore=r.a==='look'&&return5?.id===r.b&&['fit','compare','p'].includes(prev.a)?return5.y:r.a==='catalog'&&prev.a==='p'&&catY!=null?catY:0;if(r.a==='catalog')catY=null;
@@ -2041,14 +2052,15 @@ function init(){
  load();const fresh=!S.lang,r=parse();
  if(fresh)S.lang=(navigator.languages||[navigator.language||'']).some(x=>/^uz/i.test(x))?'uz':'ru';
  document.documentElement.lang=S.lang;if(!RM())document.documentElement.classList.add('anim');
+ if('scrollRestoration' in history)history.scrollRestoration='manual';
  startLenis();initCursor();shownHash=location.hash;
  render();prev=r;first=false;
  /* The campaign opens on every home entry. Shopping links bypass it. */
 
- if(r.a==='')gate();
+ if(r.a===''&&!GATE_OFF())gate();
  else{if(fresh&&!["fit","selection","look","compare"].includes(r.a))langbar();else if(!S.visited){S.visited=true;save()}if(r.a==='')heroIn()}
 }
-addEventListener('pageshow',e=>{if(e.persisted&&!parse().a&&$('#gate').hidden){toY(0);gate()}});// V5 • shared selection model for the atelier, fitting list and portable links
+addEventListener('pageshow',e=>{if(e.persisted&&!parse().a&&$('#gate').hidden&&!GATE_OFF()){toY(0);gate()}});// V5 • shared selection model for the atelier, fitting list and portable links
 const tr5=(uz,ru)=>S.lang==='uz'?uz:ru,web5=()=>/^https?:$/.test(location.protocol);
 const fmt5=v=>[nm(by(v.pid)),colName(v.color),v.size].filter(Boolean).join(' · ');
 const money5=()=>tr5('Budjet','Бюджет'),fit5=()=>tr5('Do‘konda ko‘rsatish','Показать в магазине'),cmp5=()=>tr5('Solishtirish','Сравнить');
