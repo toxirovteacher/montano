@@ -589,7 +589,7 @@ function lookSum(L,cfg){const lines=lookLines(L.id),tt=totals(lines),miss=L.slot
  ${tt.range?`<p class="hint">${t('rangeNote')}</p>`:''}
  ${lines.length&&miss.length?`<p class="hint${cfg.err?' warn':''}">${t('lkMiss')}: ${miss.map(s=>esc(nm(by(cfg.slots[s.k].pid)))).join(', ')}</p>`:''}
  <button class="btn gold wide" data-a="ladd" data-l="${L.id}"${lines.length?'':' disabled'}>${ic('bag')}${t(lines.length?'lAdd':'lNone')}</button>
-  ${lines.length?`<a class="btn line wide" href="#/fit/${L.id}">${fit5()} ↗</a>`:""}${lines.length?tga(t('qLook',{n:nm(L)})+'\n'+lines.map((l,i)=>(i+1)+'. '+fmt5(l)+' · '+fmtR(lineSum(l))).join('\n')+'\n'+t('total')+' · '+fmtR(tt),'lnk',ic('tg')+t('lAsk')):''}
+  ${lines.length?`<a class="btn line wide" href="#/fit/${L.id}">${fit5()} ↗</a>`:""}${lines.length?tga(t('qLook',{n:nmL7(L)})+'\n'+lines.map((l,i)=>(i+1)+'. '+fmt5(l)+' · '+fmtR(lineSum(l))).join('\n')+'\n'+t('total')+' · '+fmtR(tt),'lnk',ic('tg')+t('lAsk')):''}
  <button class="lnk" data-a="lreset" data-l="${L.id}">${t('lReset')}</button>`}
 function vLook(id){const L=lookBy(id);if(!L)return vNotFound();const cfg=lcfg(id),tt=totals(lookLines(id));
  return `<section class="page dark">${ptopo(15)}<div class="wrap lk">
@@ -726,7 +726,7 @@ function vStylist(){const st=S.sty,step=st.step;
    <p class="tot"><span>${t('total')}</span><b>${fmtR(r.tt)}</b></p>
    ${r.over?`<p class="hint warn">${t('styOver',{n:money(r.over)})}</p>`:''}
    <p class="hint">${!any?t('stySzNone'):bad.length?t('stySzBad')+': '+bad.map(s=>esc(nm(by(cfg.slots[s.k].pid)))).join(', '):t('stySzOk')}</p>
-   <div class="acts"><a class="btn dark" href="#/look/${L.id}">${t('lCustom')}</a>${tga(t('qLook',{n:nm(L)}),'btn line dk',ic('tg')+t('lAsk'))}</div></div></article>`}).join('')}</div>`:
+   <div class="acts"><a class="btn dark" href="#/look/${L.id}">${t('lCustom')}</a>${tga(t('qLook',{n:nmL7(L)}),'btn line dk',ic('tg')+t('lAsk'))}</div></div></article>`}).join('')}</div>`:
   `<p>${t('styNoneP')}</p><a class="btn dark" href="#/looks">${t('allLooks')}</a>`}
   <p class="more"><button class="lnk" data-a="styreset">${t('styAgain')}</button> · <button class="lnk" data-a="sizes" data-tab="mine">${t('mySizes')}</button></p>`}
  return `<section class="page cream"><div class="wrap sty"><header class="ph1"><h1 class="S">${t('styH')}</h1><p>${t('styLead')}</p></header><div class="sty-b" id="styb">${body}</div></div></section>${footer()}`}
@@ -1269,7 +1269,7 @@ ACT.bot6=async el=>{
  const ref='M-'+pendingOrder.id.slice(0,5).toUpperCase();
  botBusy=true;el.disabled=true;
  try{
-  const items=o.lines.map(l=>{const p=by(l.pid);return {pid:p.id,cv:vOf(p,l.color,l.vid),n:nm(p),m:p.models?modelName(p,l.vid):'',c:colName(l.color),s:l.size,q:l.qty,p:fmtR(lineSum(l))}});
+  const items=o.lines.map(l=>{const p=by(l.pid);return {pid:p.id,cv:vOf(p,l.color,l.vid),n:nm(p),a:artOf(p),m:p.models?modelName(p,l.vid):'',c:colName(l.color),s:l.size,q:l.qty,p:fmtR(lineSum(l))}});
   const row={id:pendingOrder.id,ref,lang:S.lang==='ru'?'ru':'uz',name:o.name,phone:o.phoneShow||o.phone,method:o.method==='pickup'?'pickup':'delivery',address:o.method==='pickup'?'':(o.address||''),comment:o.comment||'',pin:null,items,total:fmtR(totals(o.lines))};
   const res=await fetch(A.u+'/rest/v1/mt_orders',{method:'POST',headers:{apikey:A.k,Authorization:'Bearer '+A.k,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
   if(!res.ok&&res.status!==409)throw Error();
@@ -1427,6 +1427,81 @@ const _selOf6=selOf;selOf=function(p){const n=!S.sel[p.id],sel=_selOf6(p);if(n&&
 const _ladd6=ACT.ladd;ACT.ladd=(el,e)=>{const c=lcfg(el.dataset.l);Object.values(c.slots).forEach(v=>{if(v.on&&v.size&&stOf(by(v.pid),v.color,v.size)==='out')v.size=''});return _ladd6(el,e)};
 /* first stock read; polling starts only if the server answers */
 setTimeout(loadStock,1200);
+
+/*V7*/
+/* ================= V7 · ZARA-STYLE BROWSING (Session C) ================= */
+/* demo article codes until the shop's CRM codes arrive */
+const ART7={puhovik:'MT-PUX-01','puhovik-knit':'MT-PUX-02',kurtka:'MT-KUR-01',palto:'MT-PAL-01','kardigan-shawl':'MT-KAR-01','kardigan-zip':'MT-KAR-02',sviter:'MT-SVI-01',pidjak:'MT-PID-01',bryuki:'MT-SHM-01',lofery:'MT-LOF-01',kedy:'MT-KED-01'};
+const artOf=p=>(p&&ART7[p.id])||'';
+const lookNo=L=>LOOKS.indexOf(L)+1;
+const nmL7=L=>'№'+lookNo(L)+' '+nm(L);
+/* "new" = the three newest posts in the shop's channel (p.d) */
+const NEW7=new Set([...P].sort((a,b)=>b.d-a.d||a.o-b.o).slice(0,3).map(p=>p.id));
+const S7={big:false,io:false};try{S7.big=localStorage.getItem('montano-grid-1')==='big'}catch(e){}
+Object.assign(T.ru,{art7:'Артикул',new7:'Новинка',grid7:'Крупные фото',pop7:'Быстрый поиск',lno7:'Образ №{k}',
+ inst7:'Есть ли в магазине?',instPick7:'Выберите модель, и мы покажем, какие размеры есть в магазине.',instHas7:'есть',instFew7:'осталось {q}',instOut7:'нет',instNum7:'{q} шт.',
+ instP7:'Можно примерить в магазине: {a}, ежедневно {o}–{c}.',instDemo7:'Остатки показаны для демонстрации.',
+ seen7:'Вы смотрели',fit7:'Подойдёт к этому',later7:'Куплю позже',laterT7:'Перенесено в «Избранное»',tile7:'Смотреть образ'});
+Object.assign(T.uz,{art7:'Artikul',new7:'Yangi',grid7:'Katta rasmlar',pop7:'Tez qidirish',lno7:'Obraz №{k}',
+ inst7:"Do'konda bormi?",instPick7:"Modelni tanlang, do'konda qaysi o'lchamlar borligini ko'rsatamiz.",instHas7:'bor',instFew7:'{q} ta qoldi',instOut7:"yo'q",instNum7:'{q} ta',
+ instP7:"Do'konda kiyib ko'rish mumkin: {a}, har kuni {o}–{c}.",instDemo7:"Qoldiq namoyish uchun ko'rsatilgan.",
+ seen7:"Siz ko'rgan kiyimlar",fit7:'Bunga mos keladi',later7:'Keyinroq olaman',laterT7:"«Saqlanganlar»ga o'tkazildi",tile7:"Obrazni ko'rish"});
+I.sq7='<rect x="5" y="5" width="14" height="14"/>';
+const POP7={uz:['puxovik','palto','kardigan','shim','pidjak'],ru:['пуховик','пальто','кардиган','брюки','пиджак']};
+
+/* catalogue: "new" label, a look tile inside the grid, big-photo toggle, popular searches */
+const _card7=card;card=function(p){let h=_card7(p);
+ if(!badgeOf(p)&&NEW7.has(p.id))h=h.replace('</a>',`<span class="bdg6 new7">${t('new7')}</span></a>`);return h};
+function tile7(L){const cfg=lcfg(L.id),tt=totals(lookLines(L.id));
+ const ph=L.img!=null?pimg(L.img,'m',''):L.slots.map(s=>pimg(lineThumb(cfg.slots[s.k]),'t','')).join('');
+ return `<a class="tile7${L.img!=null?'':' combo'}" href="#/look/${L.id}" data-cur="${x('open')}"><span class="ph">${ph}</span>
+ <span class="t7"><i>${t('lno7',{k:lookNo(L)})}</i><b class="S">${esc(nm(L))}</b><small>${L.slots.filter(s=>cfg.slots[s.k].on).map(s=>esc(nm(by(cfg.slots[s.k].pid)))).join(' · ')}</small><span class="lc-p">${fmtR(tt)}</span><span class="lnk">${t('tile7')} ${ic('arr')}</span></span></a>`}
+const _grid7=gridHTML;gridHTML=function(){const h=_grid7(),list=filtered();
+ if(list.length<3)return h;const ids=new Set(list.map(p=>p.id));
+ const ls=LOOKS.filter(L=>L.slots.some(s=>ids.has(s.pid))).sort((a,b)=>(b.img!=null)-(a.img!=null));if(!ls.length)return h;
+ const cards=list.map(card),out=[];cards.forEach((c,i)=>{out.push(c);if((i+1)%6===0&&i<cards.length-1&&ls[(i+1)/6-1])out.push(tile7(ls[(i+1)/6-1]))});
+ if(list.length<7)out.push(tile7(ls[0]));
+ return h.replace(cards.join(''),out.join(''))};
+const _vCat7=vCatalog;vCatalog=function(){const f=S.filters;let h=_vCat7();
+ h=h.replace('<label class="sort">',`<button class="fbtn g7" data-a="grid7" aria-pressed="${S7.big}" aria-label="${esc(t('grid7'))}" title="${esc(t('grid7'))}">${ic(S7.big?'grid':'sq7')}</button><label class="sort">`);
+ h=h.replace('<div id="gridwrap">',`<div class="pop7"${f.q?' hidden':''}><span>${t('pop7')}:</span>${POP7[S.lang==='ru'?'ru':'uz'].map(q=>`<button class="chip" data-a="q7" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div><div id="gridwrap"${S7.big?' class="big"':''}>`);
+ return h};
+ACT.grid7=el=>{S7.big=!S7.big;try{localStorage.setItem('montano-grid-1',S7.big?'big':'')}catch(e){}
+ const g=$('#gridwrap');if(g)g.classList.toggle('big',S7.big);el.setAttribute('aria-pressed',S7.big);el.innerHTML=ic(S7.big?'grid':'sq7')};
+ACT.q7=el=>{S.filters.q=el.dataset.q;save();render({keep:true})};
+
+/* product: article code, "is it in the store?", recently viewed */
+function inst7(p){const sel=selOf(p),v=vOf(p,sel.color,sel.vid);
+ if(p.models&&!sel.vid)return `<p>${t('instPick7')}</p>`;
+ const rows=sizesOf(p,sel.color).map(s=>{const q=qtyOf(p,v,s),st=stOf(p,v,s);
+  return `<li class="${st}${sel.size===s?' on':''}"><b>${s}</b><span>${st==='out'?t('instOut7'):q==null?t('instHas7'):st==='low'?t('instFew7',{q}):t('instNum7',{q})}</span></li>`}).join('');
+ return `<ul class="inst7">${rows}</ul><p>${t('instP7',{a:esc(BIZ.addr[S.lang]),o:BIZ.open,c:BIZ.close})}</p><p class="hint">${t('instDemo7')}</p>`}
+const _panel7=panelHTML;panelHTML=function(p){let h=_panel7(p);
+ h=h.replace('</h1>',`</h1><p class="art7">${t('art7')}: <span>${artOf(p)}</span></p>`);
+ h=h.replace('<div class="acc">',`<div class="acc"><details class="in7"${S7.io?' open':''}><summary data-a="inst7">${ic('store')}${t('inst7')}</summary>${inst7(p)}</details>`);
+ return h};
+ACT.inst7=el=>{const d=el.parentElement;S7.io=!d.open};
+const _vProd7=vProduct;vProduct=function(id){let h=_vProd7(id);const p=by(id);if(!p)return h;
+ const seen=S.recent.filter(x=>x!==id).map(by).filter(Boolean).slice(0,8);
+ if(seen.length)h=h.replace('</section><div class="buybar"',`<div class="wrap rel">${hd(t('seen7'))}<div class="rrow">${seen.map(x=>qaCard(x,'')).join('')}</div></div></section><div class="buybar"`);
+ return h};
+
+/* look numbers (a guess at Jalol aka's numbering idea; easy to remove) */
+const _lcard7=lookCard;lookCard=function(L){return _lcard7(L).replace('<span class="lc-t">',`<span class="lc-t"><i class="lno7">${t('lno7',{k:lookNo(L)})}</i>`)};
+const _vLook7=vLook;vLook=function(id){const L=lookBy(id);let h=_vLook7(id);if(L)h=h.replace('<h1 class="S">',`<p class="lno7">${t('lno7',{k:lookNo(L)})}</p><h1 class="S">`);return h};
+
+/* order texts carry the article code */
+const _lineText7=lineText;lineText=function(l,i){const p=by(l.pid),a=_lineText7(l,i).split('\n');a.splice(1,0,t('art7')+': '+artOf(p));return a.join('\n')};
+
+/* cart: "buy later" and one row that goes with what's in the cart */
+const _lineHTML7=lineHTML;lineHTML=function(l){return _lineHTML7(l).replace('<button class="lnk" data-a="rm">',`<button class="lnk" data-a="later7">${t('later7')}</button><button class="lnk" data-a="rm">`)};
+function fit7(){const inCart=new Set(S.cart.map(l=>l.pid)),seen=new Set(),out=[];
+ LOOKS.filter(L=>L.slots.some(s=>inCart.has(s.pid))).forEach(L=>L.slots.forEach(s=>{if(!inCart.has(s.pid)&&!seen.has(s.pid)){seen.add(s.pid);out.push([by(s.pid),s.color])}}));
+ return out.slice(0,6)}
+const _cartHTML7=cartHTML;cartHTML=function(){let h=_cartHTML7();if(!S.cart.length)return h;const f=fit7();
+ if(f.length)h=h.replace('<footer class="dr-f">',`<div class="fit7"><h3 class="S">${t('fit7')}</h3><div class="rrow">${f.map(([p,c])=>qaCard(p,c)).join('')}</div></div><footer class="dr-f">`);
+ return h};
+ACT.later7=el=>{const k=lineOf(el),r=cartRemove(k);if(!r)return;if(!S.saved.includes(r.pid))S.saved=[r.pid,...S.saved].slice(0,40);S.editKey=null;save();cartChanged();chrome();toast(t('laterT7'))};
 
 ACT.budget5=()=>{const f=$('#limit5');toEl(f);f.focus({preventScroll:true})};init();
 
