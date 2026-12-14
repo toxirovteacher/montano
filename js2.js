@@ -24,7 +24,7 @@ const CATS=['outer','knit','suit','shoes'];
    sz: which saved-size profile applies. d: day the post appeared in the channel export (used for "newest first"). */
 const P=[
  {id:'puhovik',cat:'outer',sz:'outer',ru:'Пуховик',uz:'Puxovik',price:1100000,sizes:CL,colors:['beige','grey','brown','navy'],
-  ph:{beige:[68,65],grey:[67,64,62],brown:[69,61,63],navy:[70,66]},down:1,d:1,
+  ph:{beige:[65,68],grey:[64,67,62],brown:[69,61,63],navy:[66,70]},lk:{beige:[68],grey:[67],brown:[69],navy:[70]},down:1,d:1,
   dr:'Четыре цвета, размеры от M до 3XL.',du:"To'rt rang, M dan 3XL gacha o'lchamlar.",kw:'puhovik puxovik пуховик зимняя куртка qishki kurtka'},
  {id:'puhovik-knit',cat:'outer',sz:'outer',ru:'Пуховик с трикотажными рукавами',uz:'Trikotaj yengli puxovik',price:1200000,sizes:['M','L','XL','2XL'],colors:['beige','navy','brown'],
   ph:{beige:[16],navy:[17,20],brown:[18]},more:[21,19],down:1,d:10,
@@ -43,25 +43,25 @@ const P=[
    {id:'k10',img:9,ru:'с накладными карманами, светло-серая',uz:"ustki cho'ntakli, och kulrang"}],
   dr:'Несколько моделей: стёганые, с трикотажными рукавами, с накладными карманами.',du:"Bir nechta model: qavilgan, trikotaj yengli, ustki cho'ntakli.",kw:'kurtka куртка'},
  {id:'palto',cat:'outer',sz:'outer',ru:'Пальто двубортное',uz:'Ikki bortli palto',price:1300000,sizes:CL,colors:['brown','black'],
-  ph:{brown:[40,39,41],black:[37,35,36]},d:5,
+  ph:{brown:[40,41,39],black:[37,41,35,36]},lk:{brown:[41,'coat'],black:[41,'coat']},d:5,
   dr:'Двубортное, длина ниже колена, широкие лацканы.',du:'Ikki bortli, tizzadan past uzunlik, keng yoqa.',kw:'palto пальто'},
  {id:'kardigan-shawl',cat:'knit',sz:'knit',ru:'Кардиган с шалевым воротником',uz:'Shol yoqali kardigan',price:499000,sizes:['M','L','XL','2XL'],colors:['navy','camel','beige','brown','graphite'],
-  ph:{navy:[22,53,58],camel:[23,55,57],beige:[24],brown:[25,54,56],graphite:[52,59]},more:[60],d:10,
+  ph:{navy:[58,53,22],camel:[57,55,23],beige:[24],brown:[56,54,25],graphite:[59,52]},lk:{navy:[53],camel:[55],beige:[24],brown:[54],graphite:[52]},more:[60],d:10,
   dr:'Шалевый воротник, пуговицы, фактурная вязка.',du:"Shol yoqa, tugmali, bo'rtma to'qima.",kw:'kardigan кардиган кофта'},
  {id:'kardigan-zip',cat:'knit',sz:'knit',ru:'Кардиган на молнии',uz:'Zamokli kardigan',price:399000,sizes:['M','L','XL'],colors:['beige','grey','navy'],
-  ph:{beige:[45,49,42,43],grey:[46,50],navy:[47,51]},more:[48],d:5,
+  ph:{beige:[43,42,45,49],grey:[50,46],navy:[51,47]},lk:{beige:[42],grey:[46],navy:[47]},more:[48],d:5,
   dr:'Высокий воротник, застёжка на молнии.',du:'Baland yoqa, zamokli.',kw:'kardigan кардиган кофта молния zamok'},
  {id:'sviter',cat:'knit',sz:'knit',ru:'Свитер',uz:'Sviter',price:399000,sizes:CL,colors:['beige','black'],
-  ph:{beige:[39],black:[35]},d:5,
+  ph:{beige:[39,41],black:[35,41]},lk:{beige:[39,'coat'],black:[35,'coat']},d:5,
   dr:'Тонкая водолазка под пиджак или пальто.',du:'Pidjak yoki palto ichidan kiyiladigan yupqa vodolazka.',kw:'sviter свитер водолазка vodolazka'},
  {id:'pidjak',cat:'suit',sz:'outer',ru:'Пиджак',uz:'Pidjak',price:799000,sizes:CL,sizesBy:{check:['M','L','XL']},colors:['tweed','check'],
-  ph:{tweed:[28,29,27],check:[32,33]},d:5,
+  ph:{tweed:[28,29,27],check:[32,33,31]},lk:{tweed:[29,'tweed'],check:[33,'check']},d:5,
   dr:'Двубортный серый твид или однобортный в клетку.',du:'Ikki bortli kulrang tvid yoki bir bortli katak.',kw:'pidjak пиджак блейзер kostyum костюм'},
  {id:'bryuki',cat:'suit',sz:'trousers',ru:'Брюки',uz:'Shim',price:399000,sizes:CL,colors:['grey','brown'],
-  ph:{grey:[38,36,27],brown:[31,33]},d:5,
+  ph:{grey:[38,36,27],brown:[31,33]},lk:{grey:[36,'coat'],brown:[33,'check']},d:5,
   dr:'Высокая посадка, защипы.',du:'Baland bel, qatlamali.',kw:'bryuki брюки штаны shim'},
  {id:'lofery',cat:'shoes',sz:'shoes',ru:'Лоферы',uz:'Loferlar',price:649000,sizes:SH,colors:['black','brown'],
-  ph:{black:[26,29],brown:[30,33]},d:5,
+  ph:{black:[26,29],brown:[30,33]},lk:{black:[29,'tweed'],brown:[33,'check']},d:5,
   dr:'Гладкая кожа, чёрные и коричневые.',du:'Silliq charm, qora va jigarrang.',kw:'lofery лоферы lofer туфли tufli обувь poyabzal'},
  {id:'kedy',cat:'shoes',sz:'shoes',ru:'Кеды кожаные',uz:'Charm kedalar',price:649000,sizes:SH,colors:['brown','beige','navy','grey'],
   ph:{brown:[12],beige:[13],navy:[14],grey:[15,10,11]},d:12,
@@ -87,6 +87,8 @@ const LOOKS=[
  /* combinations of catalogue pieces: there is no outfit photograph for these, so they are shown as separate product photos */
  {id:'weekend',ru:'Пуховик и кардиган',uz:'Puxovik va kardigan',img:null,combo:1,occ:['everyday','uni'],style:['relaxed','minimal'],tone:['beige','navy','brown'],
   slots:[{k:'outer',pid:'puhovik',color:'beige'},{k:'knit',pid:'kardigan-zip',color:'beige',alts:['sviter']},{k:'bottom',pid:'bryuki',color:'grey'},{k:'shoes',pid:'kedy',color:'beige',alts:['lofery']}]},
+ {id:'knitdown',ru:'Пуховик и водолазка',uz:'Puxovik va vodolazka',img:null,combo:1,occ:['everyday','uni','work'],style:['relaxed','minimal'],tone:['navy','black','beige'],
+  slots:[{k:'outer',pid:'puhovik-knit',color:'navy'},{k:'knit',pid:'sviter',color:'black',alts:['kardigan-zip']},{k:'bottom',pid:'bryuki',color:'grey'},{k:'shoes',pid:'kedy',color:'navy',alts:['lofery']}]},
  {id:'cardigan',ru:'Кардиган и брюки',uz:'Kardigan va shim',img:null,combo:1,occ:['work','everyday','uni'],style:['smart','relaxed'],tone:['navy','brown','beige'],
   slots:[{k:'knit',pid:'kardigan-shawl',color:'navy',alts:['kardigan-zip']},{k:'bottom',pid:'bryuki',color:'grey'},{k:'shoes',pid:'lofery',color:'black',alts:['kedy']}]}
 ];
@@ -98,7 +100,7 @@ const T={
 ru:{cur:'сум',demoTag:'демо',skip:'К содержимому',langA:'Язык',
  catalog:'Каталог',looks:'Образы',store:'Магазин',cart:'Корзина',saved:'Избранное',savedS:'Избранное',
  season:'Самая модная одежда по всему Узбекистану',heroH:'Стиль начинается<br>с деталей.',heroAlt:'Двое мужчин в двубортных пальто Montano: коричневом и чёрном',
- heroB1:'Смотреть каталог',heroB2:'Готовые образы',f1:'Доставка за 1 день',exch:'Обмен есть, возврата нет',f3:'Магазин на Чиланзаре, 11:00–22:00',
+ heroB1:'Смотреть каталог',heroB2:'Готовые образы',f1:'Доставка за 1 день',f3:'Магазин на Чиланзаре, 11:00–22:00',
  catsH:'Разделы',c_outer:'Верхняя одежда',c_knit:'Трикотаж',c_suit:'Пиджаки и брюки',c_shoes:'Обувь',
  items:n=>plRu(n,'вещь','вещи','вещей'),nModels:n=>plRu(n,'модель','модели','моделей'),nColors:n=>plRu(n,'цвет','цвета','цветов'),
  sigH:'Соберите свой образ',sigP:'Нажмите на точку на фото: увидите вещь и цену. В образе можно менять размер и цвет каждой вещи, убирать лишнее и сразу видеть сумму.',
@@ -107,7 +109,7 @@ ru:{cur:'сум',demoTag:'демо',skip:'К содержимому',langA:'Яз
  asSizeH:'Ваши размеры',asSizeP:'Сохраните размеры верхней одежды, трикотажа, брюк и обуви. Сайт отметит их в каждой вещи и в образах.',asSizeB:'Сохранить размеры',asSizeB2:'Изменить размеры',
  styH:'Подберём образ для вас',asStyP:'Четыре коротких вопроса: куда, в каком стиле, какие цвета и бюджет. В ответ — образы из каталога с ценами.',asStyB:'Подобрать образ',stylist:'Подбор образа',
  storeAlt:'Кардиганы Montano на вешалках в магазине',stT:'Магазин на Чиланзаре',stL:'Приходите примерить: размер подскажут на месте.',
- st1:'Адрес',st2:'Часы работы',st6:'Доставка',st5:'Обмен',st5v:'Есть, возврата нет',daily:'Ежедневно',
+ st1:'Адрес',st2:'Часы работы',st6:'Доставка',daily:'Ежедневно',
  callB:'Позвонить',stB:'Написать в Telegram',mapB:'Найти на карте',copyAddr:'Скопировать адрес',copiedAddr:'Адрес скопирован',qHello:'Здравствуйте! Пишу с сайта Montano.',
  ftOrder:'Заказ',ftMore:'Сервис',coop:'Сотрудничество',mySizes:'Мои размеры',mgrLink:'Демо для владельца',
  fine:'Демонстрационный сайт для Montano, не официальный сайт магазина. Фото и цены взяты из Telegram-канала магазина. Заказ уходит менеджеру, только когда вы сами отправляете сообщение в Telegram.',
@@ -118,8 +120,8 @@ ru:{cur:'сум',demoTag:'демо',skip:'К содержимому',langA:'Яз
  mModel:'Модель',pickModel:'выберите по фото',yours:'ваш',mineNA:'Вашего размера {s} в этой вещи нет.',stockNote:'Наличие размера подтвердит менеджер.',sizeGuide:'Как выбрать размер',
  add:'Добавить в корзину',addS:'В корзину',pick:'Выберите размер',askAvail:'Спросить о наличии',askFit:'Примерить в магазине',share:'Поделиться',
  aDesc:'Описание',a3:'Состав',down:'Наполнитель: 100% гусиный пух.',compAsk:'Состав этой вещи уточните у менеджера.',askTg:'Написать в Telegram',
- a1:'Доставка и обмен',a1p:'Привезём на следующий день после подтверждения заказа. Способ оплаты подтвердит менеджер.',
- a4p:'Вещь можно обменять. Возврата нет, поэтому уточните размер до заказа: напишите нам в Telegram.',a2:'Примерка и самовывоз',
+ a1:'Доставка',a1p:'Привезём на следующий день после подтверждения заказа. Способ оплаты подтвердит менеджер.',
+a2:'Примерка и самовывоз',
  inLooks:'В образах',also:'Смотрите также',rangeNote:'Точная цена зависит от выбранной модели. Менеджер подтвердит стоимость.',
  details:'Подробнее',close:'Закрыть',prev:'Предыдущее фото',next:'Следующее фото',zoom:'Увеличить',
  wishOn:'Добавить в избранное',wishOff:'Убрать из избранного',wishAdded:'Добавлено в избранное',wishRemoved:'Убрано из избранного',
@@ -135,7 +137,7 @@ ru:{cur:'сум',demoTag:'демо',skip:'К содержимому',langA:'Яз
  less:'Меньше',more:'Больше',done:'Готово',edit:'Изменить',remove:'Удалить',removed:'Удалено: {p}',undo:'Вернуть',cleared:'Корзина очищена',
  totalEst:'Итого, ориентировочно',totalConf:'Из них точная сумма',qCart:'Здравствуйте! Подскажите, есть ли в наличии:',
  noStorage:'Браузер не разрешает сохранять данные. Корзина работает, пока открыта эта вкладка.',empty:'В корзине пока пусто.',emptyB:'Перейти в каталог',
- drawerNote:'Доставка за 1 день. Обмен есть, возврата нет.',checkout:'Оформить заказ',continue:'Продолжить покупки',clear:'Очистить корзину',
+ drawerNote:'Доставка за 1 день. Размер подскажем до заказа.',checkout:'Оформить заказ',continue:'Продолжить покупки',clear:'Очистить корзину',
  mQty:'Количество',mPrice:'Цена',mSum:'Сумма',mToConfirm:'цена уточняется',mAskModel:'модель уточнить',mAskColor:'цвет уточнить',
  coT:'Оформление заказа',coLead:'Заполните контакты и способ получения. На следующем шаге вы увидите готовый текст заказа и сами отправите его менеджеру в Telegram.',
  name:'Имя',phone:'Телефон',addr:'Адрес доставки',how:'Как получить заказ',how1:'Привезём на следующий день после подтверждения',how2:'Чиланзар, 6 квартал, 33 · 11:00–22:00',
@@ -176,7 +178,7 @@ ru:{cur:'сум',demoTag:'демо',skip:'К содержимому',langA:'Яз
 uz:{cur:"so'm",demoTag:'demo',skip:"Asosiy qismga o'tish",langA:'Til',
  catalog:'Katalog',looks:'Obrazlar',store:"Do'kon",cart:'Savat',saved:'Saqlanganlar',savedS:'Saqlangan',
  season:"Butun O'zbekiston bo'ylab eng zamonaviy kiyimlar",heroH:'Uslub tafsilotlardan<br>boshlanadi.',heroAlt:'Montano ikki bortli paltosidagi ikki erkak: jigarrang va qora',
- heroB1:"Katalogni ko'rish",heroB2:'Tayyor obrazlar',f1:'1 kunda yetkazib beramiz',exch:"Almashtirish bor, qaytarish yo'q",f3:"Chilonzordagi do'kon, 11:00–22:00",
+ heroB1:"Katalogni ko'rish",heroB2:'Tayyor obrazlar',f1:'1 kunda yetkazib beramiz',f3:"Chilonzordagi do'kon, 11:00–22:00",
  catsH:"Bo'limlar",c_outer:'Ustki kiyim',c_knit:'Trikotaj',c_suit:'Pidjak va shimlar',c_shoes:'Poyabzal',
  items:n=>n+' ta kiyim',nModels:n=>n+' ta model',nColors:n=>n+' ta rang',
  sigH:"O'z obrazingizni yarating",sigP:"Rasmdagi nuqtani bosing: kiyim va narxini ko'rasiz. Obrazda har bir kiyimning o'lchami va rangini o'zgartirish, keraksizini olib tashlash va jami summani darhol ko'rish mumkin.",
@@ -185,7 +187,7 @@ uz:{cur:"so'm",demoTag:'demo',skip:"Asosiy qismga o'tish",langA:'Til',
  asSizeH:"O'lchamlaringiz",asSizeP:"Ustki kiyim, trikotaj, shim va poyabzal o'lchamlarini saqlang. Sayt ularni har bir kiyimda va obrazlarda belgilab ko'rsatadi.",asSizeB:"O'lchamlarni saqlash",asSizeB2:"O'lchamlarni o'zgartirish",
  styH:'Sizga mos obrazni topamiz',asStyP:"To'rtta qisqa savol: qayerga, qaysi uslubda, qanday ranglar va byudjet. Javobda katalogdagi obrazlar narxlari bilan.",asStyB:'Obraz tanlash',stylist:'Obraz tanlash',
  storeAlt:"Do'kondagi ilgichlarda Montano kardiganlari",stT:"Chilonzordagi do'kon",stL:"Kelib kiyib ko'ring: o'lchamni joyida tanlab beramiz.",
- st1:'Manzil',st2:'Ish vaqti',st6:'Yetkazib berish',st5:'Almashtirish',st5v:"Bor, qaytarish yo'q",daily:'Har kuni',
+ st1:'Manzil',st2:'Ish vaqti',st6:'Yetkazib berish',daily:'Har kuni',
  callB:"Qo'ng'iroq qilish",stB:'Telegramda yozish',mapB:'Xaritadan topish',copyAddr:'Manzilni nusxalash',copiedAddr:'Manzil nusxalandi',qHello:'Assalomu alaykum! Montano saytidan yozyapman.',
  ftOrder:'Buyurtma',ftMore:'Xizmatlar',coop:'Hamkorlik',mySizes:"Mening o'lchamlarim",mgrLink:"Do'kon egasi uchun demo",
  fine:"Montano uchun namoyish sayti, do'konning rasmiy sayti emas. Rasm va narxlar do'konning Telegram kanalidan olingan. Buyurtma menejerga faqat siz Telegramda xabarni o'zingiz yuborganingizda boradi.",
@@ -196,8 +198,8 @@ uz:{cur:"so'm",demoTag:'demo',skip:"Asosiy qismga o'tish",langA:'Til',
  mModel:'Model',pickModel:'rasmdan tanlang',yours:'sizniki',mineNA:"Bu kiyimda sizning {s} o'lchamingiz yo'q.",stockNote:"O'lcham mavjudligini menejer tasdiqlaydi.",sizeGuide:"O'lchamni qanday tanlash",
  add:"Savatga qo'shish",addS:'Savatga',pick:"O'lchamni tanlang",askAvail:"Mavjudligini so'rash",askFit:"Do'konda kiyib ko'rish",share:'Ulashish',
  aDesc:'Tavsif',a3:'Tarkibi',down:"To'ldirgich: 100% g'oz pari.",compAsk:"Bu kiyimning tarkibini menejerdan so'rang.",askTg:'Telegramda yozish',
- a1:'Yetkazib berish va almashtirish',a1p:"Buyurtma tasdiqlangach, ertasi kuni yetkazamiz. To'lov usulini menejer tasdiqlaydi.",
- a4p:"Kiyimni almashtirish mumkin. Qaytarish yo'q, shuning uchun buyurtmadan oldin o'lchamni aniqlab oling: bizga Telegramda yozing.",a2:"Kiyib ko'rish va olib ketish",
+ a1:'Yetkazib berish',a1p:"Buyurtma tasdiqlangach, ertasi kuni yetkazamiz. To'lov usulini menejer tasdiqlaydi.",
+a2:"Kiyib ko'rish va olib ketish",
  inLooks:'Obrazlarda',also:"Yana ko'ring",rangeNote:"Aniq narx tanlangan modelga bog'liq. Menejer narxni tasdiqlaydi.",
  details:'Batafsil',close:'Yopish',prev:'Oldingi rasm',next:'Keyingi rasm',zoom:'Kattalashtirish',
  wishOn:"Saqlanganlarga qo'shish",wishOff:'Saqlanganlardan olib tashlash',wishAdded:"Saqlanganlarga qo'shildi",wishRemoved:'Saqlanganlardan olib tashlandi',
@@ -213,7 +215,7 @@ uz:{cur:"so'm",demoTag:'demo',skip:"Asosiy qismga o'tish",langA:'Til',
  less:'Kamaytirish',more:"Ko'paytirish",done:'Tayyor',edit:"O'zgartirish",remove:"O'chirish",removed:"O'chirildi: {p}",undo:'Qaytarish',cleared:'Savat tozalandi',
  totalEst:'Jami, taxminan',totalConf:'Shundan aniq summa',qCart:'Assalomu alaykum! Quyidagilar mavjudmi:',
  noStorage:"Brauzer ma'lumotni saqlashga ruxsat bermayapti. Savat shu sahifa ochiq turguncha ishlaydi.",empty:"Savat hozircha bo'sh.",emptyB:"Katalogga o'tish",
- drawerNote:"1 kunda yetkazamiz. Almashtirish bor, qaytarish yo'q.",checkout:'Buyurtma berish',continue:'Xaridni davom ettirish',clear:'Savatni tozalash',
+ drawerNote:"1 kunda yetkazamiz. O'lchamni buyurtmadan oldin aytamiz.",checkout:'Buyurtma berish',continue:'Xaridni davom ettirish',clear:'Savatni tozalash',
  mQty:'Soni',mPrice:'Narxi',mSum:'Summa',mToConfirm:'narx aniqlanadi',mAskModel:'model aniqlanadi',mAskColor:'rang aniqlanadi',
  coT:'Buyurtmani rasmiylashtirish',coLead:"Aloqa ma'lumotlari va qabul qilish usulini kiriting. Keyingi qadamda tayyor buyurtma matnini ko'rasiz va uni menejerga Telegramda o'zingiz yuborasiz.",
  name:'Ism',phone:'Telefon',addr:'Yetkazib berish manzili',how:'Buyurtmani qanday olasiz',how1:'Buyurtma tasdiqlangach, ertasi kuni yetkazamiz',how2:'Chilonzor, 6-kvartal, 33 · 11:00–22:00',
@@ -422,7 +424,7 @@ const normQ=s=>String(s||'').toLowerCase().replace(/[’‘ʻʼ'`]/g,'').replace
 function matchQ(p,q){const hay=normQ([p.ru,p.uz,p.kw,T.ru['c_'+p.cat],T.uz['c_'+p.cat]].join(' '));
   return normQ(q).split(/\s+/).filter(Boolean).every(w=>hay.includes(w))}
 function filtered(){const f=S.filters;
-  let a=P.filter(p=>(!f.cat||p.cat===f.cat)&&(!f.size||p.sizes.includes(f.size))&&(!f.color||p.colors.includes(f.color))&&(!f.q||matchQ(p,f.q)));
+  let a=P.filter(p=>(!f.cat||p.cat===f.cat)&&(!f.size||(p.sizes.includes(f.size)&&(p.models?p.models.map(m=>m.id):(p.colors.length?p.colors:[''])).some(v=>stOf(p,v,f.size)!=='out')))&&(!f.color||p.colors.includes(f.color))&&(!f.q||matchQ(p,f.q)));
   const lo=p=>p.price;
   if(f.sort==='up')a.sort((x,y)=>lo(x)-lo(y)||x.o-y.o);
   else if(f.sort==='down')a.sort((x,y)=>(y.priceTo||y.price)-(x.priceTo||x.price)||x.o-y.o);
@@ -457,8 +459,8 @@ const cardImgs=p=>p.models?[p.models[0].img,p.models[1].img]:(()=>{const a=p.ph[
 const swLine=p=>p.models?`<p class="sw">${t('nModels',p.models.length)}</p>`:
  `<p class="sw" aria-label="${esc(t('colors')+': '+p.colors.map(colName).join(', '))}">${p.colors.map(c=>`<i style="background:${COL[c].hex}"></i>`).join('')}<span>${t('nColors',p.colors.length)}</span></p>`;
 function wishBtn(p,cls){const on=S.saved.includes(p.id);return `<button class="${cls}${on?' on':''}" data-a="wish" data-id="${p.id}" aria-pressed="${on}" aria-label="${esc(t(on?'wishOff':'wishOn')+': '+nm(p))}">${ic('heart')}</button>`}
-function card(p){const im=cardImgs(p);
- return `<article class="card" data-cur="${x('open')}"><a class="ph" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${pimg(im[0],'t','')}${im[1]!=null?pimg(im[1],'t','','alt'):''}</a>${wishBtn(p,'wish')}
+function card(p){const im=cardImgs(p),bd=badgeOf(p);
+ return `<article class="card" data-cur="${x('open')}"><a class="ph" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${pimg(im[0],'t','')}${im[1]!=null?pimg(im[1],'t','','alt'):''}${bd?`<span class="bdg6 ${bd}">${t(bd==='out'?'badgeOut':'badgeLow')}</span>`:''}</a>${wishBtn(p,'wish')}
  <div class="ci"><h3><a href="#/p/${p.id}">${esc(nm(p))}</a></h3><p class="pr">${fmtR(priceOf(p))}</p>${swLine(p)}</div></article>`}
 const hd=(h,sub,lvl)=>`<header class="sh"><h${lvl||2} class="S">${h}</h${lvl||2}>${sub?`<p>${sub}</p>`:''}</header>`;
 /* ================= OUTFIT PHOTOGRAPH WITH HOTSPOTS ================= */
@@ -484,7 +486,7 @@ function hsPop(L,cfg,k,full){const s=L.slots.find(x=>x.k===k),i=L.slots.indexOf(
 /* home page and footer live in scenes.js */
 function storeFacts(){return `<dl class="facts"><div><dt>${t('st1')}</dt><dd>${esc(BIZ.addr[S.lang])}</dd></div><div><dt>${t('st2')}</dt><dd>${t('daily')}, ${BIZ.open}–${BIZ.close}</dd></div>
  <div><dt>${t('phone')}</dt><dd><a href="tel:${BIZ.tel}">${BIZ.telShow}</a></dd></div><div><dt>Telegram</dt><dd>@${BIZ.tg}</dd></div>
- <div><dt>${t('st6')}</dt><dd>${t('f1')}</dd></div><div><dt>${t('st5')}</dt><dd>${t('st5v')}</dd></div></dl>`}
+ <div><dt>${t('st6')}</dt><dd>${t('f1')}</dd></div></dl>`}
 function storeActs(){return `<div class="acts"><a class="btn gold" href="tel:${BIZ.tel}">${ic('tel')}${t('callB')}</a>${tga(t('qHello'),'btn line',ic('tg')+t('stB'))}
  <a class="btn line" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BIZ.mapQuery)}" target="_blank" rel="noopener">${ic('pin')}${t('mapB')}</a>
  <button class="btn line" data-a="copy" data-v="${esc(BIZ.addr[S.lang])}" data-ok="${t('copiedAddr')}">${ic('copy')}${t('copyAddr')}</button></div>`}
@@ -523,7 +525,7 @@ function galOf(p,sel){
  if(own.length)return {imgs:[...own,...(p.more||[])],rep:false};
  return {imgs:[...new Set(Object.values(p.ph||{}).flat().concat(p.more||[]))],rep:!!sel.color}}
 function galleryHTML(p){const sel=selOf(p),g=galOf(p,sel),n=g.imgs.length,alt=nm(p)+(sel.color?', '+colName(sel.color).toLowerCase():'');
- return `<div class="gal-tr n${Math.min(n,3)}" id="galtr">${g.imgs.map((i,k)=>`<button class="gal-i ph" data-a="lb" data-k="${k}" aria-label="${esc(t('zoomA',{k:k+1,n}))}">${pimg(i,'m',alt+' — '+(k+1),'',k===0)}${p.models&&!sel.vid?`<span class="gal-m">№ ${k+1}</span>`:''}</button>`).join('')}</div>
+ return `<div class="gal-tr n${Math.min(n,3)}" id="galtr">${g.imgs.map((i,k)=>`<button class="gal-i ph" data-a="lb" data-k="${k}" aria-label="${esc(t('zoomA',{k:k+1,n}))}">${pimg(i,'m',alt+' — '+(k+1),'',k===0)}${p.lk&&p.lk[sel.color]&&p.lk[sel.color][0]===i?`<span class="gal-w">${ic('look')}${t('galWorn')}</span>`:''}${p.models&&!sel.vid?`<span class="gal-m">№ ${k+1}</span>`:''}</button>`).join('')}</div>
  ${n>1?`<p class="gal-c" aria-hidden="true"><span id="galc">1</span> / ${n}</p><div class="fiveThumb">${g.imgs.map((im,i)=>`<button data-a="thumb5" data-k="${i}" aria-label="${i+1} / ${n}">${pimg(im,"t","")}</button>`).join("")}</div>`:''}
  ${g.rep?`<p class="gal-n">${t('repNote',{c:colName(sel.color)})}</p>`:''}${wishBtn(p,'wish')}`}
 function panelHTML(p){const sel=selOf(p),r=priceOf(p,sel.vid),sizes=sizesOf(p,sel.color),mine=S.sizes[p.sz];
@@ -535,27 +537,26 @@ function panelHTML(p){const sel=selOf(p),r=priceOf(p,sel.vid),sizes=sizesOf(p,se
  `<fieldset class="fld"><legend>${t('color')}: <b>${colName(sel.color)}</b></legend>
   <div class="sws">${p.colors.map(c=>`<button class="swb${sel.color===c?' on':''}" data-a="color" data-c="${c}" aria-pressed="${sel.color===c}" aria-label="${esc(colName(c))}" title="${esc(colName(c))}" style="--c:${COL[c].hex}"><span></span></button>`).join('')}</div></fieldset>`}
  <fieldset class="fld" id="sizefld"><legend>${t('size')}${sel.size?': <b>'+sel.size+'</b>':''}</legend>
-  <div class="szs">${sizes.map(s=>`<button class="sz${sel.size===s?' on':''}${mine===s?' mine':''}" data-a="size" data-s="${s}" aria-pressed="${sel.size===s}">${s}${mine===s?`<small>${t('yours')}</small>`:''}</button>`).join('')}</div>
+  <div class="szs">${sizes.map(s=>szBtn(p,vOf(p,sel.color,sel.vid),s,{act:'size',on:sel.size===s})).join('')}</div>
   ${mine&&!sizes.includes(mine)?`<p class="hint warn">${t('mineNA',{s:mine})}</p>`:''}
-  <p class="hint">${t('stockNote')} <button class="lnk" data-a="sizes" data-tab="guide" data-p="${p.id}">${ic('ruler')}${t('sizeGuide')}</button></p></fieldset>
+  <p class="hint">${t('stLegend')} <button class="lnk" data-a="sizes" data-tab="guide" data-p="${p.id}">${ic('ruler')}${t('sizeGuide')}</button></p></fieldset>
  <p class="err" id="perr" role="alert"${sel.err?'':' hidden'}>${sel.err?t(sel.err):''}</p>
  <div class="pp-act"><button class="btn dark wide" data-a="add" data-id="${p.id}">${ic('bag')}${t('add')}</button>${wishBtn(p,'wishb')}</div>
  <div class="pp-links">${tga(askText('avail',p,sel),'lnk',ic('tg')+t('askAvail'))}${tga(askText('fit',p,sel),'lnk',ic('store')+t('askFit'))}<button class="lnk" data-a="share" data-id="${p.id}">${ic('share')}${t('share')}</button></div>
  <div class="acc">
   <details open><summary>${t('aDesc')}</summary><p>${esc(S.lang==='ru'?p.dr:uzq(p.du))}</p></details>
   <details><summary>${t('a3')}</summary><p>${p.down?t('down'):t('compAsk')} ${p.down?'':tga(askText('avail',p,sel),'lnk',t('askTg'))}</p></details>
-  <details><summary>${t('a1')}</summary><p>${t('a1p')}</p><p>${t('a4p')}</p></details>
+  <details><summary>${t('a1')}</summary><p>${t('a1p')}</p></details>
   <details><summary>${t('a2')}</summary><p>${esc(BIZ.addr[S.lang])}. ${t('daily')}, ${BIZ.open}–${BIZ.close}. <a class="lnk" href="#/store">${t('store')}</a></p></details></div>`}
 function buybarHTML(p){const sel=selOf(p);
  return `<div><b>${fmtR(priceOf(p,sel.vid))}</b><small>${sel.size?[sel.color?colName(sel.color):'',t('size')+' '+sel.size].filter(Boolean).join(' · '):t('pick')}</small></div><button class="btn gold" data-a="add" data-id="${p.id}">${t('addS')}</button>`}
 function vProduct(id){const p=by(id);if(!p)return vNotFound();
  const inLooks=LOOKS.filter(l=>l.slots.some(s=>s.pid===p.id));
- const also=P.filter(x=>x.id!==p.id&&x.cat===p.cat).concat(P.filter(x=>x.cat!==p.cat)).slice(0,4);
  return `<section class="page light pdp"><div class="wrap pdp-in">
   <div class="gal" id="pgal">${galleryHTML(p)}</div>
   <div class="pp" id="ppanel">${panelHTML(p)}</div></div>
   ${inLooks.length?`<div class="wrap rel">${hd(t('inLooks'))}<div class="lcards">${inLooks.map(l=>lookCard(l).replace('<a ', '<a data-a="fromproduct5" data-pid="'+id+'" data-l="'+l.id+'" ')).join('')}</div></div>`:''}
-  <div class="wrap rel">${hd(t('also'))}<div class="grid">${also.map(card).join('')}</div></div>
+  <div id="rec6">${recHTML(p)}</div>
  </section><div class="buybar" id="buybar">${buybarHTML(p)}</div>${footer()}`}
 function vNotFound(){return `<section class="page light"><div class="wrap empty"><h1 class="S">${t('nfH')}</h1><p>${t('nfP')}</p><a class="btn dark" href="#/catalog">${t('emptyB')}</a></div></section>`}
 
@@ -578,7 +579,7 @@ function lookRow(L,cfg,s,i){const o=slotInfo(L,cfg,s,i),v=o.v,p=o.p,sizes=sizesO
   <label class="tgl"><input type="checkbox" data-i="lon" data-l="${L.id}" data-k="${s.k}"${v.on?' checked':''}><span>${v.on?t('inLook'):tr5('Qaytarish','Вернуть')}</span></label></div>
  ${v.on?`<div class="lk-opt">
   ${p.colors.length?`<div class="lk-o"><span>${t('color')}: <b>${v.color?colName(v.color):t('pickShort')}</b></span><div class="sws sm">${p.colors.map(c=>`<button class="swb${v.color===c?' on':''}" data-a="lcolor" data-l="${L.id}" data-k="${s.k}" data-c="${c}" aria-pressed="${v.color===c}" aria-label="${esc(colName(c))}" title="${esc(colName(c))}" style="--c:${COL[c].hex}"><span></span></button>`).join('')}</div></div>`:''}
-  <div class="lk-o"><span>${t('size')}: <b>${v.size||t('pickShort')}</b></span><div class="szs sm">${sizes.map(z=>`<button class="sz${v.size===z?' on':''}${mine===z?' mine':''}" data-a="lsize" data-l="${L.id}" data-k="${s.k}" data-s="${z}" aria-pressed="${v.size===z}">${z}</button>`).join('')}</div></div>
+  <div class="lk-o"><span>${t('size')}: <b>${v.size||t('pickShort')}</b></span><div class="szs sm">${sizes.map(z=>`${(st=>`<button class="sz${v.size===z?' on':''}${mine===z?' mine':''}${st==='out'?' out':st==='low'?' low':''}" data-a="lsize" data-l="${L.id}" data-k="${s.k}" data-s="${z}" aria-pressed="${v.size===z}"${st==='out'?` disabled aria-label="${esc(z+': '+t('stOut'))}"`:''}>${z}${st==='low'?`<small>${t('stLow')}</small>`:''}</button>`)(stOf(p,v.color,z))}`).join('')}</div></div>
   ${!v.size&&(v.conflict||mine&&!sizes.includes(mine))?`<p class="hint warn">${warn5()} · ${sizes.join(" / ")}</p>`:""}${cfg.err&&(!v.size||(p.colors.length&&!v.color))?`<p class="err" role="alert">${t(!v.size?'eSize':'eColor')}</p>`:''}
   ${others.length?`<div class="lk-o alt"><span>${t('replace')}</span><div class="chips">${others.map(id=>`<button class="chip" data-a="lrep" data-l="${L.id}" data-k="${s.k}" data-pid="${id}">${esc(nm(by(id)))} · ${fmtR(priceOf(by(id)))}</button>`).join('')}</div></div>`:''}
  </div>`:''}</li>`}
@@ -612,7 +613,7 @@ function lineEditor(l){const p=by(l.pid),k=keyOf(l);
 function lineHTML(l){const p=by(l.pid),k=keyOf(l),r=priceOf(p,l.vid),ed=S.editKey===k;
  return `<li class="ln" data-key="${esc(k)}"><a class="ph" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${pimg(lineThumb(l),'t','')}</a>
  <div class="ln-b"><a class="ln-n" href="#/p/${p.id}">${esc(nm(p))}</a><p class="ln-v">${variantText(l)}</p>
-  <p class="ln-u">${fmtR(r)}${r.min!==r.max?' · '+t('mToConfirm'):''}</p>
+  <p class="ln-u">${fmtR(r)}${r.min!==r.max?' · '+t('mToConfirm'):''}</p>${lineOut(l)?`<p class="hint warn">${t('lnOut')}</p>`:''}
   <div class="ln-c"><div class="qty" role="group" aria-label="${t('mQty')}"><button data-a="qty" data-d="-1" aria-label="${t('less')}"${l.qty<=1?' disabled':''}>${ic('minus')}</button><span aria-live="polite">${l.qty}</span><button data-a="qty" data-d="1" aria-label="${t('more')}"${l.qty>=20?' disabled':''}>${ic('plus')}</button></div><b class="ln-s">${fmtR(lineSum(l))}</b></div>
   <div class="ln-a"><button class="lnk" data-a="edit" aria-expanded="${ed}">${t(ed?'done':'edit')}</button><button class="lnk" data-a="rm">${t('remove')}</button></div>
   ${ed?lineEditor(l):''}</div></li>`}
@@ -744,21 +745,21 @@ function sizeDlgHTML(tab,pid){const p=pid&&by(pid);
 /* ================= V3 SCENES: home page, footer, language gate, motion (GSAP + ScrollTrigger + Lenis) ================= */
 const X={
 ru:{k1:'Самая модная одежда',k2:'по всему Узбекистану',open:'Открыть',
- stmt:[['Пальто,',0],['пуховики',1],['и',0],['трикотаж.',0],['Доставка',0],['за один',1],['день.',0],['Обмен',0],['есть.',1]],
- n1:['Обмен есть,','возврата нет.','Размер подскажем до заказа.'],n2:['Доставка','за один день.','Оплату подтвердит менеджер.'],
+ stmt:[['Пальто,',0],['пуховики',1],['и',0],['трикотаж.',0],['Доставка',0],['за один',1],['день.',0],['Примерка',0],['в магазине.',1]],
+ n1:['Примерьте','в магазине.','Размер подскажем до заказа.'],n2:['Доставка','за один день.','Оплату подтвердит менеджер.'],
  sp1a:'Готовые',sp1b:'образы',sp1d:'Пальто или пиджак, свитер, брюки и лоферы. Размер и цвет у каждой вещи свой, лишнее можно убрать.',
  sp2a:'Весь',sp2b:'каталог',sp2d:'Одиннадцать вещей, поиск и фильтр по размеру и цвету.',
  colA:'Коллекция',colB:'осень–зима',colD:'Верхняя одежда, трикотаж, пиджаки, брюки и обувь.',colAll:'Каталог с фильтрами',
  sf:{'kardigan-shawl':'Шалевый воротник и фактурная вязка.','puhovik':'Внутри 100% гусиный пух.','lofery':'Гладкая кожа, чёрные и коричневые.','palto':'Двубортное, ниже колена, с широкими лацканами.','kardigan-zip':'Высокий воротник на молнии.','puhovik-knit':'Стёганый перед, трикотажные рукава.','pidjak':'Серый твид или клетка.'},
- lkA:'Готовые',lkB:'образы',ftA:'Заходите',ftB:'примерить',hf:'Доставка за 1 день<br>Обмен есть',sigA:'Соберите',sigB:'свой образ',from:'от '},
+ lkA:'Готовые',lkB:'образы',ftA:'Заходите',ftB:'примерить',hf:'Доставка за 1 день<br>Примерка в магазине',sigA:'Соберите',sigB:'свой образ',from:'от '},
 uz:{k1:'Eng zamonaviy kiyimlar',k2:"butun O'zbekiston bo'ylab",open:'Ochish',
- stmt:[['Palto,',0],['puxovik',1],['va',0],['trikotaj.',0],['Bir kunda',1],['yetkazamiz.',0],['Almashtirish',0],['bor.',1]],
- n1:['Almashtirish bor,',"qaytarish yo'q.","O'lchamni buyurtmadan oldin aytamiz."],n2:['Yetkazamiz','bir kunda.',"To'lovni menejer tasdiqlaydi."],
+ stmt:[['Palto,',0],['puxovik',1],['va',0],['trikotaj.',0],['Bir kunda',1],['yetkazamiz.',0],["Do'konda",0],["kiyib ko'ring.",1]],
+ n1:["Do'konda","kiyib ko'ring.","O'lchamni buyurtmadan oldin aytamiz."],n2:['Yetkazamiz','bir kunda.',"To'lovni menejer tasdiqlaydi."],
  sp1a:'Tayyor',sp1b:'obrazlar',sp1d:"Palto yoki pidjak, sviter, shim va loferlar. Har bir kiyimning o'lchami va rangi alohida, keraksizini olib tashlash mumkin.",
  sp2a:"To'liq",sp2b:'katalog',sp2d:"O'n bitta kiyim, qidiruv hamda o'lcham va rang bo'yicha filtr.",
  colA:'Kolleksiya',colB:'kuz–qish',colD:'Ustki kiyim, trikotaj, pidjak, shim va poyabzal.',colAll:'Filtrli katalog',
  sf:{'kardigan-shawl':"Shol yoqa va bo'rtma to'qima.",'puhovik':"Ichida 100% g'oz pari.",'lofery':'Silliq charm, qora va jigarrang.','palto':'Ikki bortli, tizzadan past, keng yoqali.','kardigan-zip':'Baland yoqa, zamokli.','puhovik-knit':'Old qismi qavilgan, yenglari trikotaj.','pidjak':'Kulrang tvid yoki katak.'},
- lkA:'Tayyor',lkB:'obrazlar',ftA:'Keling,',ftB:"kiyib ko'ring",hf:'1 kunda yetkazamiz<br>Almashtirish bor',sigA:"O'z obrazingizni",sigB:'yarating',from:''}
+ lkA:'Tayyor',lkB:'obrazlar',ftA:'Keling,',ftB:"kiyib ko'ring",hf:"1 kunda yetkazamiz<br>Do'konda kiyib ko'rish",sigA:"O'z obrazingizni",sigB:'yarating',from:''}
 };
 (function q(o){for(const k in o){if(typeof o[k]==='string')o[k]=uzq(o[k]);else if(o[k]&&typeof o[k]==='object')q(o[k])}})(X.uz);
 const x=k=>X[S.lang||'ru'][k];
@@ -775,7 +776,7 @@ function scell(p){const im=cardImgs(p);
  return `<a class="cell" href="#/p/${p.id}" data-cur="${x('open')}"><div class="cim"><img loading="lazy" decoding="async" src="${src(im[0],'t')}" alt="${esc(nm(p))}">${im[1]!=null?`<img class="b" loading="lazy" decoding="async" src="${src(im[1],'t')}" alt="">`:''}</div><div class="cl"><span class="cn">${esc(nm(p))}</span><span class="cpz num">${shortPrice(p)}</span></div></a>`}
 function footer(){return `<footer class="vft v3"><div class="vft-in">${topo(21)}<img src="${ASSET.FULL}" alt="Montano" width="250" height="125" loading="lazy"><h2><span class="G">${x('ftA')}</span><span class="S gd">${x('ftB')}</span></h2>
  <div class="fa">${tga(t('qHello'),'btn gold',t('stB')+ic('arr'))}</div>
- <div class="fgr"><div><span class="cap">${t('store')}</span>${esc(BIZ.addr[S.lang])}<br>${t('daily')}, ${BIZ.open}–${BIZ.close}</div><div><span class="cap">${t('ftOrder')}</span>@${BIZ.tg}<br><a href="tel:${BIZ.tel}">${BIZ.telShow}</a></div><div><span class="cap">${t('st6')}</span>${t('f1')}<br>${t('exch')}</div></div>
+ <div class="fgr"><div><span class="cap">${t('store')}</span>${esc(BIZ.addr[S.lang])}<br>${t('daily')}, ${BIZ.open}–${BIZ.close}</div><div><span class="cap">${t('ftOrder')}</span>@${BIZ.tg}<br><a href="tel:${BIZ.tel}">${BIZ.telShow}</a></div><div><span class="cap">${t('st6')}</span>${t('f1')}</div></div>
  <div class="flinks"><a href="#/stylist">${t('stylist')}</a><button data-a="sizes" data-tab="mine">${t('mySizes')}</button><a href="#/manager">${t('mgrLink')}</a></div>
  <div class="vfine">${t('coop')}: @${BIZ.tgCoop}<br>${t('fine')}</div></div></footer>`}
 
@@ -988,7 +989,7 @@ function cartChanged(){updCounts();const r=parse();
  if(r.a==='checkout'||r.a==='order'){if(!S.cart.length)render({keep:true});else{$('#cosum').innerHTML=sumHTML();if(r.a==='order'&&$('#odbody'))$('#odbody').innerHTML=orderBody()}}
  if(r.a==='manager')render({keep:true})}
 function openCart(op){S.editKey=null;$('#cart').innerHTML=cartHTML();OV.open('ov-cart',op)}
-function updProduct(p,gal){keepFocus(()=>{if(gal){$('#pgal').innerHTML=galleryHTML(p);initGallery()}$('#ppanel').innerHTML=panelHTML(p);$('#buybar').innerHTML=buybarHTML(p)})}
+function updProduct(p,gal){keepFocus(()=>{if(gal){$('#pgal').innerHTML=galleryHTML(p);initGallery()}$('#ppanel').innerHTML=panelHTML(p);$('#buybar').innerHTML=buybarHTML(p);const r6=$('#rec6');if(r6&&gal)r6.innerHTML=recHTML(p)})}
 function updLook(id,photo){const L=lookBy(id),cfg=lcfg(id),r=parse();if(r.a==='look'){cfg.edited=true;const count=lookLines(id).length;$('#show5').hidden=!count;$('#lkbar button').disabled=!count}save();
  if(r.a===''){$('#sigph').innerHTML=lookPhoto(L,cfg,false);return}
  if(r.a!=='look'||r.b!==id)return;
@@ -1275,5 +1276,141 @@ ACT.bot6=async el=>{
  }catch(e){toast(S.lang==='ru'?'Отправка не подтверждена. Свяжитесь через Telegram.':'Yuborish tasdiqlanmadi. Telegram orqali bog‘laning.');el.disabled=false}
  finally{botBusy=false}
 };
+/*V6*/
+/* ================= V6 · STOCK, NOTIFY, RECOMMENDATIONS =================
+   Stock is demo data generated below. When the Supabase RPC mt_stock_all exists
+   (the shop's CRM mirror), it replaces the demo numbers and is re-read every 4 s. */
+Object.assign(T.ru,{stLow:'Мало',stOut:'Нет',stLegend:'Зачёркнутый размер закончился: нажмите на него, и мы сообщим, когда он появится.',
+ eSoldOut:'Этот размер закончился. Выберите другой или нажмите на него, чтобы узнать о поступлении.',eSoldNow:'Выбранный размер только что закончился.',
+ ntH:'Сообщить о поступлении',ntP:'{p}, размер {s}: сейчас нет в наличии. Оставьте контакт, и магазин напишет, когда размер появится.',
+ ntName:'Имя',ntContact:'Телефон или Telegram',ntPh:'+998 90 123 45 67 или @username',ntSend:'Сообщите мне',
+ ntOkH:'Готово',ntOk:'Когда {p} в размере {s} появится, магазин напишет вам: {c}.',ntAsked:'Вы уже ждёте этот размер. Мы сообщим.',
+ eContact:'Укажите телефон (+998…) или Telegram (@username).',ntBack:'Назад к размерам',notifyA:'{s}: нет в наличии, сообщить о поступлении',
+ recLook:'Дополните образ',recLookOpen:'Открыть образ',recSim:'Похожие',recPop:'Часто покупают',
+ qaAdd:'Добавить в корзину',qaPick:'Выберите размер: вещь сразу попадёт в корзину.',qaOpen:'Открыть вещь',qaModel:'Сначала выберите модель на странице вещи.',
+ galWorn:'Образ целиком',lnOut:'Этот размер закончился. Измените размер или удалите вещь.',cartOut:'В корзине есть размер, которого нет в наличии.',
+ badgeLow:'Осталось мало',badgeOut:'Нет в наличии'});
+Object.assign(T.uz,{stLow:'Oz qoldi',stOut:'Tugagan',stLegend:"Ustidan chizilgan o'lcham tugagan: ustiga bosing, kelganda xabar beramiz.",
+ eSoldOut:"Bu o'lcham tugagan. Boshqasini tanlang yoki kelganda xabar olish uchun ustiga bosing.",eSoldNow:"Tanlangan o'lcham hozirgina tugadi.",
+ ntH:'Kelganda xabar bering',ntP:"{p}, {s} o'lcham hozir yo'q. Kontaktingizni qoldiring, o'lcham kelganda do'kon sizga yozadi.",
+ ntName:'Ismingiz',ntContact:'Telefon yoki Telegram',ntPh:'+998 90 123 45 67 yoki @username',ntSend:'Menga xabar bering',
+ ntOkH:'Tayyor',ntOk:"{p} {s} o'lchamda kelganda do'kon sizga yozadi: {c}.",ntAsked:"Bu o'lchamni kutyapsiz. Kelganda xabar beramiz.",
+ eContact:'Telefon (+998…) yoki Telegram (@username) kiriting.',ntBack:"O'lchamlarga qaytish",notifyA:"{s}: tugagan, kelganda xabar berish",
+ recLook:"Obrazni to'ldiring",recLookOpen:'Obrazni ochish',recSim:"Shunga o'xshash",recPop:"Ko'pchilik oladi",
+ qaAdd:"Savatga qo'shish",qaPick:"O'lchamni tanlang: kiyim darrov savatga tushadi.",qaOpen:'Kiyimni ochish',qaModel:'Avval kiyim sahifasida modelni tanlang.',
+ galWorn:"To'liq obraz",lnOut:"Bu o'lcham tugadi. O'lchamni o'zgartiring yoki olib tashlang.",cartOut:"Savatda tugagan o'lcham bor.",
+ badgeLow:'Oz qoldi',badgeOut:'Tugagan'});
+I.bell='<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>';
+
+const STK={m:{},src:'demo',off:false,poll:null};
+const skey=(pid,v,s)=>pid+'|'+(v||'')+'|'+s;
+const vOf=(p,color,vid)=>p.models?(vid||''):(color||'');
+function hash6(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+/* demo numbers: most sizes 3–8, one size low and one sold out in most colours; two items with only 1–2 left per size */
+const FEW6=['palto','lofery'];
+function demoStock(){P.forEach(p=>{const vs=p.models?p.models.map(m=>m.id):(p.colors.length?p.colors:['']);
+ vs.forEach((v,vi)=>{const sz=p.models?p.sizes:sizesOf(p,v),h=hash6(p.id+'|'+v),out=vi%3!==2?sz[h%sz.length]:null,low=sz[(h>>>7)%sz.length];
+  sz.forEach(s=>{let q=3+hash6(p.id+v+s)%6;if(FEW6.includes(p.id))q=1+hash6(s+v+p.id)%2;if(s===low)q=1+(h>>>11)%2;if(s===out)q=0;STK.m[skey(p.id,v,s)]=q})})})}
+demoStock();
+function qtyOf(p,v,s){if(p.models&&!v)return null;const q=STK.m[skey(p.id,v,s)];return q==null?null:q}
+function stOf(p,v,s){const q=qtyOf(p,v,s);return q==null?'ok':q<=0?'out':q<=2?'low':'ok'}
+const totalOf=p=>Object.keys(STK.m).filter(k=>k.startsWith(p.id+'|')).reduce((a,k)=>a+STK.m[k],0);
+function badgeOf(p){const ks=Object.keys(STK.m).filter(k=>k.startsWith(p.id+'|'));if(!ks.length)return '';
+ if(ks.every(k=>STK.m[k]<=0))return 'out';const av=ks.filter(k=>STK.m[k]>0);return av.reduce((a,k)=>a+STK.m[k],0)/av.length<=2?'low':''}
+async function loadStock(){const A=window.MT_API;if(!A||STK.off)return;
+ try{const r=await fetch(A.u+'/rest/v1/rpc/mt_stock_all',{method:'POST',headers:{apikey:A.k,Authorization:'Bearer '+A.k,'Content-Type':'application/json'},body:'{}'});
+  if(!r.ok){STK.off=true;return}const rows=await r.json();if(!Array.isArray(rows)||!rows.length)return;
+  const m={};rows.forEach(x=>{if(x&&by(x.pid))m[skey(x.pid,x.color,x.size)]=Math.max(0,Number(x.qty)|0)});
+  const changed=JSON.stringify(m)!==JSON.stringify(STK.m);STK.m=m;STK.src='crm';
+  if(!STK.poll)STK.poll=setInterval(()=>{if(!document.hidden)loadStock()},4000);
+  if(changed)stockChanged()}catch(e){STK.off=true}}
+function stockChanged(){const r=parse();
+ if(r.a==='p'){const p=by(r.b);if(p){const sel=selOf(p);if(sel.size&&stOf(p,vOf(p,sel.color,sel.vid),sel.size)==='out'){sel.size='';sel.err='eSoldNow'}updProduct(p)}}
+ else if(r.a==='catalog'){const g=$('#gridwrap');if(g)g.innerHTML=gridHTML()}
+ if(OV.stack.includes('ov-cart'))keepFocus(()=>{$('#cart').innerHTML=cartHTML()},$('#cart'));
+ if(OV.stack.includes('ov-size')&&S.dlg&&(S.dlg.tab==='qa'))$('#sizedlg').innerHTML=sizeDlgHTML(S.dlg.tab,S.dlg.p)}
+const lineOut=l=>stOf(by(l.pid),vOf(by(l.pid),l.color,l.vid),l.size)==='out';
+
+/* size button used on the product page and in the quick-add sheet */
+function szBtn(p,v,s,o){const st=stOf(p,v,s),mine=S.sizes[p.sz]===s,ask=asked6(p.id,v,s);
+ if(st==='out')return `<button class="sz out${ask?' asked':''}" data-a="notify" data-id="${p.id}" data-v="${esc(v)}" data-s="${s}" aria-label="${esc(t('notifyA',{s}))}">${s}${ic('bell')}</button>`;
+ return `<button class="sz${o.on?' on':''}${mine?' mine':''}${st==='low'?' low':''}" data-a="${o.act}" data-id="${p.id}" data-s="${s}"${o.v!=null?` data-v="${esc(o.v)}"`:''} aria-pressed="${!!o.on}">${s}${st==='low'?`<small>${t('stLow')}</small>`:mine?`<small>${t('yours')}</small>`:''}</button>`}
+
+/* "Kelganda xabar bering": kept on this phone and sent to mt_notify when the server has it */
+const NKEY='montano-notify-1';
+function asked6(pid,v,s){const a=LS.get(NKEY)||[];return Array.isArray(a)&&a.some(x=>x&&x.pid===pid&&x.v===v&&x.s===s)}
+function ntHTML(d){const p=by(d.p),what=nm(p)+(d.v&&!p.models?' ('+colName(d.v).toLowerCase()+')':d.v&&p.models?' ('+modelName(p,d.v)+')':'');
+ const head=`<header class="dr-h"><h2 class="S" id="size-h">${t(d.ok?'ntOkH':'ntH')}</h2><button class="xbtn" data-a="ovclose" aria-label="${t('close')}">${ic('x')}</button></header>`;
+ if(d.ok)return head+`<div class="dlg-b"><p>${ic('bell')} ${esc(t('ntOk',{p:what,s:d.s,c:d.ok}))}</p><div class="acts"><button class="btn dark" data-a="ovclose">${t('done')}</button>${d.back?`<button class="lnk" data-a="ntback">${t('ntBack')}</button>`:''}</div></div>`;
+ const already=asked6(p.id,d.v,d.s);
+ return head+`<div class="dlg-b nt6"><div class="nt-p"><span class="ph">${pimg(lineThumb({pid:p.id,color:p.models?'':d.v,vid:p.models?d.v:''}),'t','')}</span><p>${esc(t('ntP',{p:what,s:d.s}))}</p></div>
+ ${already?`<p class="hint">${t('ntAsked')}</p>`:''}
+ <div class="f"><label for="ntn">${t('ntName')}</label><input id="ntn" autocomplete="name" value="${esc(d.name||S.draft&&S.draft.name||'')}"></div>
+ <div class="f${d.err?' bad':''}"><label for="ntc">${t('ntContact')}</label><input id="ntc" inputmode="text" autocomplete="tel" placeholder="${esc(t('ntPh'))}" value="${esc(d.contact||'')}"${d.err?' aria-invalid="true" aria-describedby="nterr"':''}></div>
+ <p class="err" id="nterr" role="alert"${d.err?'':' hidden'}>${d.err?t(d.err):''}</p>
+ <div class="acts"><button class="btn dark" data-a="ntsend">${ic('bell')}${t('ntSend')}</button>${d.back?`<button class="lnk" data-a="ntback">${t('ntBack')}</button>`:''}</div></div>`}
+
+/* quick-add sheet (Zara-style "+"): pick a size, the item goes straight into the bag */
+function qaHTML(pid){const p=by(pid),d=S.dlg,color=d.c&&p.colors.includes(d.c)?d.c:(p.colors[0]||''),v=vOf(p,color,'');
+ const im=(p.ph&&p.ph[color]&&p.ph[color][0])!=null?p.ph[color][0]:cardImgs(p)[0];
+ return `<header class="dr-h"><h2 class="S" id="size-h">${t('qaAdd')}</h2><button class="xbtn" data-a="ovclose" aria-label="${t('close')}">${ic('x')}</button></header>
+ <div class="dlg-b qa6"><div class="nt-p"><span class="ph">${pimg(im,'t','')}</span><p><b>${esc(nm(p))}</b><br>${fmtR(priceOf(p))}</p></div>
+ ${p.models?`<p>${t('qaModel')}</p><div class="acts"><a class="btn dark" href="#/p/${p.id}" data-a="ovclose">${t('qaOpen')}</a></div>`:`
+ ${p.colors.length?`<fieldset class="fld"><legend>${t('color')}: <b>${colName(color)}</b></legend><div class="sws sm">${p.colors.map(c=>`<button class="swb${color===c?' on':''}" data-a="qacol" data-c="${c}" aria-pressed="${color===c}" aria-label="${esc(colName(c))}" title="${esc(colName(c))}" style="--c:${COL[c].hex}"><span></span></button>`).join('')}</div></fieldset>`:''}
+ <fieldset class="fld"><legend>${t('size')}</legend><div class="szs">${sizesOf(p,color).map(s=>szBtn(p,v,s,{act:'qasz',v:color})).join('')}</div></fieldset>
+ <p class="hint">${t('qaPick')} ${t('stLegend')}</p><div class="acts"><a class="lnk" href="#/p/${p.id}" data-a="ovclose">${t('qaOpen')}</a></div>`}</div>`}
+const _sizeDlg6=sizeDlgHTML;
+sizeDlgHTML=function(tab,pid){if(tab==='qa')return qaHTML(pid);if(tab==='nt')return ntHTML(S.dlg);return _sizeDlg6(tab,pid)};
+
+function openQA(pid,color,op){S.dlg={tab:'qa',p:pid,c:color||''};$('#sizedlg').innerHTML=sizeDlgHTML('qa',pid);if(!OV.stack.includes('ov-size'))OV.open('ov-size',op)}
+function validContact(v){const s=String(v||'').trim();if(/^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(s))return s[0]==='@'?s:'@'+s;const ph=normPhone(s);return ph.ok?ph.show:''}
+Object.assign(ACT,{
+ qa(el,e){if(e)e.preventDefault();openQA(el.dataset.id,el.dataset.c,el)},
+ qacol(el){S.dlg.c=el.dataset.c;keepFocus(()=>{$('#sizedlg').innerHTML=sizeDlgHTML('qa',S.dlg.p)},$('#sizedlg'))},
+ qasz(el){const p=by(el.dataset.id),color=el.dataset.v||'';if(stOf(p,color,el.dataset.s)==='out')return;
+  if(!cartAdd([{pid:p.id,vid:'',color,size:el.dataset.s,qty:1}]))return toast(t('eCombo'));
+  OV.close("ov-size");updCounts();toast(t('added')+': '+nm(p)+', '+el.dataset.s,{a:'cart',l:t('cart')})},
+ notify(el){const back=OV.stack.includes('ov-size')&&S.dlg&&S.dlg.tab==='qa'?{tab:'qa',p:S.dlg.p,c:S.dlg.c}:null;
+  S.dlg={tab:'nt',p:el.dataset.id,v:el.dataset.v||'',s:el.dataset.s,back};$('#sizedlg').innerHTML=sizeDlgHTML('nt');
+  if(!OV.stack.includes('ov-size'))OV.open('ov-size',el);else{const f=$('#ntn');if(f)f.focus({preventScroll:true})}},
+ ntback(){const b=S.dlg.back;if(!b)return OV.close();S.dlg=b;keepFocus(()=>{$('#sizedlg').innerHTML=sizeDlgHTML('qa',b.p)},$('#sizedlg'))},
+ ntsend(){const d=S.dlg,name=($('#ntn').value||'').trim().slice(0,60),c=validContact($('#ntc').value);d.name=name;d.contact=$('#ntc').value;
+  if(!c){d.err='eContact';keepFocus(()=>{$('#sizedlg').innerHTML=sizeDlgHTML('nt')},$('#sizedlg'));$('#ntc').focus();return}
+  const a=(LS.get(NKEY)||[]).filter(x=>x&&typeof x==='object').slice(-30);a.push({pid:d.p,v:d.v,s:d.s,name,contact:c,lang:S.lang,at:Date.now()});LS.set(NKEY,a);
+  const A=window.MT_API;if(A)fetch(A.u+'/rest/v1/mt_notify',{method:'POST',headers:{apikey:A.k,Authorization:'Bearer '+A.k,'Content-Type':'application/json',Prefer:'return=minimal'},
+   body:JSON.stringify({pid:d.p,color:d.v,size:d.s,name,contact:c,lang:S.lang==='ru'?'ru':'uz'})}).catch(()=>{});
+  d.err='';d.ok=c;keepFocus(()=>{$('#sizedlg').innerHTML=sizeDlgHTML('nt')},$('#sizedlg'))}
+});
+/* product page: the bag button guards stock; the sticky bar opens the size sheet when no size is chosen */
+const _add6=ACT.add;
+ACT.add=(el,e)=>{const p=by(el.dataset.id),sel=selOf(p);
+ if(!sel.size&&!p.models&&el.closest('#buybar'))return openQA(p.id,sel.color,el);
+ if(sel.size&&stOf(p,vOf(p,sel.color,sel.vid),sel.size)==='out'){sel.err='eSoldOut';sel.size='';return updProduct(p)}
+ return _add6(el,e)};
+/* checkout and Telegram sending refuse a sold-out line */
+['bot6','tgorder'].forEach(k=>{const f=ACT[k];ACT[k]=(el,e)=>{if(S.cart.some(lineOut)){toast(t('cartOut'));return openCart(el)}return f(el,e)}});
+
+/* recommendations (Zara pattern): complete the look, same kind first, then what most people buy */
+function lookFor6(p,color){const l=p.lk&&p.lk[color]&&p.lk[color][1];return (l&&lookBy(l))||LOOKS.find(L=>L.slots.some(s=>s.pid===p.id))||null}
+function qaCard(p,color){const im=(color&&p.ph&&p.ph[color]&&p.ph[color][0]!=null)?p.ph[color][0]:cardImgs(p)[0];
+ return `<article class="card qc"><a class="ph" href="#/p/${p.id}" tabindex="-1" aria-hidden="true">${pimg(im,'t','')}</a>
+ <button class="qa6" data-a="qa" data-id="${p.id}" data-c="${color||''}" aria-label="${esc(t('qaAdd')+': '+nm(p))}">${ic('plus')}</button>
+ <div class="ci"><h3><a href="#/p/${p.id}">${esc(nm(p))}</a></h3><p class="pr">${fmtR(priceOf(p))}</p>${color?`<p class="sw"><i style="background:${COL[color].hex}"></i><span>${colName(color)}</span></p>`:''}</div></article>`}
+function recHTML(p){const sel=selOf(p),L=lookFor6(p,sel.color),out=[];
+ if(L){const items=L.slots.filter(s=>s.pid!==p.id).map(s=>qaCard(by(s.pid),s.color));
+  if(items.length)out.push(`<div class="wrap rel rec6">${hd(t('recLook'),`<a class="lnk" href="#/look/${L.id}">${t('recLookOpen')}: ${esc(nm(L))} ${ic('arr')}</a>`)}<div class="rrow">${items.join('')}</div></div>`)}
+ const shared=x=>x.colors.filter(c=>p.colors.includes(c)).length;
+ const sim=P.filter(x=>x.id!==p.id&&x.cat===p.cat).sort((a,b)=>shared(b)-shared(a)||Math.abs(a.price-p.price)-Math.abs(b.price-p.price)).slice(0,8);
+ const used=new Set([p.id,...sim.map(x=>x.id)]);
+ const pop=P.filter(x=>!used.has(x.id)).sort((a,b)=>a.o-b.o).slice(0,8);
+ if(sim.length)out.push(`<div class="wrap rel">${hd(t('recSim'))}<div class="rrow">${sim.map(x=>qaCard(x,'')).join('')}</div></div>`);
+ if(pop.length)out.push(`<div class="wrap rel">${hd(t('recPop'))}<div class="rrow">${pop.map(x=>qaCard(x,'')).join('')}</div></div>`);
+ return out.join('')}
+/* a saved size that is sold out is never pre-selected; looks drop sold-out sizes before adding */
+const _selOf6=selOf;selOf=function(p){const n=!S.sel[p.id],sel=_selOf6(p);if(n&&sel.size&&stOf(p,vOf(p,sel.color,sel.vid),sel.size)==='out')sel.size='';return sel};
+const _ladd6=ACT.ladd;ACT.ladd=(el,e)=>{const c=lcfg(el.dataset.l);Object.values(c.slots).forEach(v=>{if(v.on&&v.size&&stOf(by(v.pid),v.color,v.size)==='out')v.size=''});return _ladd6(el,e)};
+/* first stock read; polling starts only if the server answers */
+setTimeout(loadStock,1200);
+
 ACT.budget5=()=>{const f=$('#limit5');toEl(f);f.focus({preventScroll:true})};init();
 

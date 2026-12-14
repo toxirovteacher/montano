@@ -862,3 +862,32 @@ body[data-r=fit] #tab,body[data-r=selection] #tab{display:none}.fitting5{min-hei
 @media print{#hd,#tab,.top5 a,.send5,.ticket5 details,.share5,#link5,.ticket5 button{display:none!important}.fitting5{padding:0}}
 
 [data-a="bot6"]{margin:6px 0 16px}
+
+/* ================= V6 · stock states, notify sheet, recommendations ================= */
+.sz.low small{color:var(--gold-d);font-weight:500}
+.sz.out{color:var(--mute);border-style:dashed;text-decoration:line-through;text-decoration-thickness:1px;gap:2px;grid-auto-flow:column;align-items:center}
+.sz.out .ic{width:13px;height:13px;margin-left:3px;text-decoration:none}
+.sz.out.asked{color:var(--gold-d);border-color:var(--gold-d)}
+.sz.out.asked .ic{fill:currentColor}
+.sz.out[disabled]{opacity:.55;cursor:not-allowed}
+.dark .sz.out{color:var(--mute-d)}
+.gal-i{position:relative}
+.gal-w{position:absolute;left:12px;top:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;background:rgba(245,242,234,.92);color:var(--ink);font-size:12px;font-weight:500;letter-spacing:.02em;border-radius:2px;pointer-events:none}
+.gal-w .ic{width:14px;height:14px}
+.bdg6{position:absolute;left:8px;bottom:8px;z-index:1;padding:4px 8px;font-size:11.5px;font-weight:500;letter-spacing:.02em;border-radius:2px;background:rgba(245,242,234,.94);color:var(--ink)}
+.bdg6.out{background:var(--ink);color:var(--ivory)}
+.rrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,44%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;padding-bottom:6px}
+.rrow>.card{scroll-snap-align:start}
+@media(min-width:700px){.rrow{grid-auto-columns:minmax(170px,30%)}}
+@media(min-width:1100px){.rrow{grid-auto-columns:minmax(190px,calc((100% - 42px)/4))}}
+.rec6 .sh p{margin-top:8px}
+.qa6{z-index:2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(245,242,234,.95);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.card.qc{display:flex;flex-direction:column}
+.card.qc .qa6{position:relative;align-self:flex-end;margin:-46px 8px 8px 0}
+.qa6 .ic{width:18px;height:18px}
+.qa6:hover{background:var(--ink);color:var(--ivory)}
+.nt-p{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center}
+.nt-p .ph{width:72px}
+.nt6 .f{margin-top:4px}
+.nt6 .btn .ic,.dlg-b>p>.ic{width:17px;height:17px;vertical-align:-3px}
+@media(max-width:699px){#ov-size .dlg{top:auto;bottom:0;transform:translateX(-50%);width:100%;max-height:88dvh;border-radius:12px 12px 0 0}}
