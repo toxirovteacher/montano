@@ -1502,6 +1502,8 @@ const _cartHTML7=cartHTML;cartHTML=function(){let h=_cartHTML7();if(!S.cart.leng
  if(f.length)h=h.replace('<footer class="dr-f">',`<div class="fit7"><h3 class="S">${t('fit7')}</h3><div class="rrow">${f.map(([p,c])=>qaCard(p,c)).join('')}</div></div><footer class="dr-f">`);
  return h};
 ACT.later7=el=>{const k=lineOf(el),r=cartRemove(k);if(!r)return;if(!S.saved.includes(r.pid))S.saved=[r.pid,...S.saved].slice(0,40);S.editKey=null;save();cartChanged();chrome();toast(t('laterT7'))};
+/* the router holds the original view functions, so point it at the V7 versions */
+Object.assign(VIEWS,{catalog:vCatalog,p:vProduct,look:vLook});
 
 ACT.budget5=()=>{const f=$('#limit5');toEl(f);f.focus({preventScroll:true})};init();
 
