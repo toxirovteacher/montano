@@ -112,7 +112,7 @@ ru:{cur:'сум',demoTag:'демо',skip:'К содержимому',langA:'Яз
  st1:'Адрес',st2:'Часы работы',st6:'Доставка',daily:'Ежедневно',
  callB:'Позвонить',stB:'Написать в Telegram',mapB:'Найти на карте',copyAddr:'Скопировать адрес',copiedAddr:'Адрес скопирован',qHello:'Здравствуйте! Пишу с сайта Montano.',
  ftOrder:'Заказ',ftMore:'Сервис',coop:'Сотрудничество',mySizes:'Мои размеры',mgrLink:'Демо для владельца',
- fine:'Демонстрационный сайт для Montano, не официальный сайт магазина. Фото и цены взяты из Telegram-канала магазина. Заказ уходит менеджеру, только когда вы сами отправляете сообщение в Telegram.',
+ fine:'Демонстрационный сайт для Montano, не официальный сайт магазина. Фото и цены взяты из Telegram-канала магазина. Заказ уходит администратору магазина, когда вы нажимаете «Отправить заказ в магазин» или пишете в Telegram.',
  allCats:'Всё',cats:'Разделы',search:'Поиск',searchPh:'Пальто, свитер, лоферы…',filters:'Размер и цвет',sortL:'Сортировка',
  s_new:'Рекомендуем',s_date:'Сначала новые',s_up:'Сначала дешевле',s_down:'Сначала дороже',fClothes:'Размер одежды',fShoes:'Размер обуви',
  color:'Цвет',colors:'Цвета',size:'Размер',rmFilter:'Убрать фильтр',resetAll:'Сбросить всё',noRes:'Ничего не нашлось',noResP:'Попробуйте другой запрос или откройте раздел целиком.',
@@ -190,7 +190,7 @@ uz:{cur:"so'm",demoTag:'demo',skip:"Asosiy qismga o'tish",langA:'Til',
  st1:'Manzil',st2:'Ish vaqti',st6:'Yetkazib berish',daily:'Har kuni',
  callB:"Qo'ng'iroq qilish",stB:'Telegramda yozish',mapB:'Xaritadan topish',copyAddr:'Manzilni nusxalash',copiedAddr:'Manzil nusxalandi',qHello:'Assalomu alaykum! Montano saytidan yozyapman.',
  ftOrder:'Buyurtma',ftMore:'Xizmatlar',coop:'Hamkorlik',mySizes:"Mening o'lchamlarim",mgrLink:"Do'kon egasi uchun demo",
- fine:"Montano uchun namoyish sayti, do'konning rasmiy sayti emas. Rasm va narxlar do'konning Telegram kanalidan olingan. Buyurtma menejerga faqat siz Telegramda xabarni o'zingiz yuborganingizda boradi.",
+ fine:"Montano uchun namoyish sayti, do'konning rasmiy sayti emas. Rasm va narxlar do'konning Telegram kanalidan olingan. Buyurtma «Buyurtmani do'konga yuborish» tugmasi yoki Telegramdagi xabaringiz orqali do'kon adminiga boradi.",
  allCats:'Hammasi',cats:"Bo'limlar",search:'Qidiruv',searchPh:'Palto, sviter, lofer…',filters:"O'lcham va rang",sortL:'Saralash',
  s_new:'Tavsiya etamiz',s_date:'Avval yangilari',s_up:'Avval arzonlari',s_down:'Avval qimmatlari',fClothes:"Kiyim o'lchami",fShoes:"Poyabzal o'lchami",
  color:'Rang',colors:'Ranglar',size:"O'lcham",rmFilter:'Filtrni olib tashlash',resetAll:'Hammasini tozalash',noRes:'Hech narsa topilmadi',noResP:"Boshqa so'z bilan qidiring yoki bo'limni to'liq oching.",
@@ -653,6 +653,7 @@ const curOrder=()=>Object.assign({},S.order,{lines:S.cart});
 function orderBody(){const o=curOrder(),text=orderText(o,S.share),long=tgLink(text).length>TG_MAX_URL;
  return `<label class="tgl"><input type="checkbox" data-i="share"${S.share?' checked':''}><span>${t('odShare')}</span></label>
  ${window.MONTANO_BOT?`<button class="btn gold" data-a="bot6" ${botBusy||(botSent&&botSent.key===okey6())?'disabled':''}>${botSent&&botSent.key===okey6()?(S.lang==='ru'?'Отправлено':'Yuborildi')+' · '+esc(botSent.ref):(S.lang==='ru'?'Отправить заказ в магазин':'Buyurtmani do‘konga yuborish')}</button>`:''}
+ ${botSent&&botSent.key===okey6()?trackHTML6():''}
  <pre class="msg" id="odmsg" tabindex="0" aria-label="${t('odMsgA')}">${esc(text)}</pre>
  ${long?`<p class="hint warn">${t('odLong')}</p>`:''}
  <div class="acts"><a class="btn gold" id="odtg" href="${esc(tgLink(long?'':text))}" target="_blank" rel="noopener" data-a="tgorder">${ic('tg')}${t('tgGo')}</a><button class="btn dark" data-a="copyorder">${ic('copy')}${t('tgCopy')}</button></div>
@@ -673,7 +674,7 @@ function vManager(){const lines=S.cart.length?S.cart:MGR_SAMPLE,st=S.mgr.status;
  return `<section class="page cream"><div class="wrap mg">
  <div class="mg-tx"><p class="tag">${t('mgrTag')}</p><h1 class="S">${t('mgrH')}</h1><p class="lead">${t('mgrP')}</p>
   <ul class="ticks">${[1,2,3,4,5].map(i=>`<li>${ic('check')}${t('mgrB'+i)}</li>`).join('')}</ul>
-  <p class="hint">${t('mgrHyp')}</p>
+  <p class="hint">${t('mgrHyp')}</p><p><a class="btn dark" href="owner.html" target="_blank" rel="noopener">${tr5('Admin sahifasini ochish','Открыть страницу администратора')}</a></p>
   <h2 class="S">${t('mgrNextH')}</h2><ol class="steps">${[1,2,3,4].map(i=>`<li>${t('mgrN'+i)}</li>`).join('')}</ol></div>
  <div class="phone" aria-label="${t('tgH')}"><div class="phone-h"><span class="ava">M</span><div><b>Montano · ${t('mgrBot')}</b><small>${t('mgrSim')}</small></div></div>
   <div class="phone-b"><div class="bub"><b>${t('tgNew')} № 1042 <small>(${t('mgrExample')})</small></b><pre>${esc(orderText(o,true).split('\n').slice(4,-2).join('\n'))}</pre>
@@ -1268,15 +1269,30 @@ ACT.bot6=async el=>{
  const ref='M-'+pendingOrder.id.slice(0,5).toUpperCase();
  botBusy=true;el.disabled=true;
  try{
-  const items=o.lines.map(l=>{const p=by(l.pid);return {n:nm(p),m:p.models?modelName(p,l.vid):'',c:colName(l.color),s:l.size,q:l.qty,p:fmtR(lineSum(l))}});
+  const items=o.lines.map(l=>{const p=by(l.pid);return {pid:p.id,cv:vOf(p,l.color,l.vid),n:nm(p),m:p.models?modelName(p,l.vid):'',c:colName(l.color),s:l.size,q:l.qty,p:fmtR(lineSum(l))}});
   const row={id:pendingOrder.id,ref,lang:S.lang==='ru'?'ru':'uz',name:o.name,phone:o.phoneShow||o.phone,method:o.method==='pickup'?'pickup':'delivery',address:o.method==='pickup'?'':(o.address||''),comment:o.comment||'',pin:null,items,total:fmtR(totals(o.lines))};
   const res=await fetch(A.u+'/rest/v1/mt_orders',{method:'POST',headers:{apikey:A.k,Authorization:'Bearer '+A.k,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
   if(!res.ok&&res.status!==409)throw Error();
-  botSent={key,ref};el.textContent=(S.lang==='ru'?'Отправлено':'Yuborildi')+' · '+ref;toast(el.textContent)
+  botSent={key,ref,ph4:String(o.phoneShow||o.phone||'').replace(/\D/g,'').slice(-4),st:'new'};el.textContent=(S.lang==='ru'?'Отправлено':'Yuborildi')+' · '+ref;toast(el.textContent);STK.off=false;loadStock();trackOrder6();const b=$('#odbody');if(b)keepFocus(()=>{b.innerHTML=orderBody()},b)
  }catch(e){toast(S.lang==='ru'?'Отправка не подтверждена. Свяжитесь через Telegram.':'Yuborish tasdiqlanmadi. Telegram orqali bog‘laning.');el.disabled=false}
  finally{botBusy=false}
 };
 /*V6*/
+/* ================= V6 · ORDER STATUS FOR THE CUSTOMER ================= */
+Object.assign(T.ru,{trH:'Заказ {r} принят',trP:'Администратор магазина скоро позвонит, чтобы подтвердить заказ. Статус обновляется здесь сам.',
+ tr_new:'Принят',tr_called:'Подтверждён',tr_packed:'Упакован',tr_shipped:'В пути',tr_delivered:'Доставлен',tr_cancelled:'Отменён',trCancel:'Заказ отменён. Если это ошибка, напишите нам в Telegram.'});
+Object.assign(T.uz,{trH:'{r} buyurtma qabul qilindi',trP:"Do'kon admini buyurtmani tasdiqlash uchun tez orada qo'ng'iroq qiladi. Holat shu yerda o'zi yangilanadi.",
+ tr_new:'Qabul qilindi',tr_called:'Tasdiqlandi',tr_packed:'Qadoqlandi',tr_shipped:"Yo'lda",tr_delivered:'Yetkazildi',tr_cancelled:'Bekor qilindi',trCancel:"Buyurtma bekor qilindi. Xato bo'lsa, Telegramda yozing."});
+const TR6=['new','called','packed','shipped','delivered'];
+function trackHTML6(){const st=botSent.st==='accepted'?'called':botSent.st,i=TR6.indexOf(st);
+ return `<div class="notice trk6" role="status" aria-live="polite"><b>${esc(t('trH',{r:botSent.ref}))}</b><p>${t(st==='cancelled'?'trCancel':'trP')}</p>
+ ${st==='cancelled'?'':`<ol class="trk">${TR6.map((k,j)=>`<li class="${j<i?'done':j===i?'now':''}">${t('tr_'+k)}</li>`).join('')}</ol>`}</div>`}
+let trT6=null;
+async function trackOrder6(){clearTimeout(trT6);const A=window.MT_API;if(!A||!botSent)return;
+ try{const r=await fetch(A.u+'/rest/v1/rpc/mt_order_status',{method:'POST',headers:{apikey:A.k,Authorization:'Bearer '+A.k,'Content-Type':'application/json'},body:JSON.stringify({p_ref:botSent.ref,p_phone4:botSent.ph4})});
+  if(r.ok){const a=await r.json(),row=Array.isArray(a)&&a[0];if(row&&row.status&&row.status!==botSent.st){botSent.st=row.status;const b=$('#odbody');if(b)keepFocus(()=>{b.innerHTML=orderBody()},b);if(navigator.vibrate)try{navigator.vibrate(80)}catch(e){}}}}catch(e){}
+ if(botSent&&!['delivered','cancelled'].includes(botSent.st))trT6=setTimeout(trackOrder6,document.hidden?10000:4000)}
+
 /* ================= V6 · STOCK, NOTIFY, RECOMMENDATIONS =================
    Stock is demo data generated below. When the Supabase RPC mt_stock_all exists
    (the shop's CRM mirror), it replaces the demo numbers and is re-read every 4 s. */
