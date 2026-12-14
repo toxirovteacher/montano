@@ -865,8 +865,8 @@ body[data-r=fit] #tab,body[data-r=selection] #tab{display:none}.fitting5{min-hei
 
 /* ================= V6 · stock states, notify sheet, recommendations ================= */
 .sz.low small{color:var(--gold-d);font-weight:500}
-.sz.out{color:var(--mute);border-style:dashed;text-decoration:line-through;text-decoration-thickness:1px;gap:2px;grid-auto-flow:column;align-items:center}
-.sz.out .ic{width:13px;height:13px;margin-left:3px;text-decoration:none}
+.sz.out{color:var(--mute);border-style:dashed;text-decoration:line-through;text-decoration-thickness:1.5px}
+.sz.out .ic{width:12px;height:12px;margin-top:2px;justify-self:center;opacity:.8}
 .sz.out.asked{color:var(--gold-d);border-color:var(--gold-d)}
 .sz.out.asked .ic{fill:currentColor}
 .sz.out[disabled]{opacity:.55;cursor:not-allowed}
