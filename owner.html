@@ -88,6 +88,8 @@ li span:last-child{white-space:nowrap;font-weight:500}
 .ghost{background:transparent;color:#F4F0E4;border:1px solid #2E4A36;width:100%;margin-top:6px}
 .ghost.warn{border-color:#E08A6B;color:#E08A6B}
 .note{color:#8A978C;font-size:13px;margin-top:18px;text-align:center}
+.wait{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:600;color:#C8A35A}.card .wait{color:#8A6A34}.wait.late{color:#E08A6B}.card .wait.late{color:#A3321F}
+.reg{display:inline-block;margin:3px 0 0;padding:2px 9px;border-radius:10px;font-size:12.5px;font-weight:600;background:#DCE9DD;color:#1F5A34}
 .gatebox{max-width:420px;margin:12vh auto 0;padding:0 16px;text-align:center}
 .gatebox p{color:#B7C2B4}
 .gatebox input{width:100%;min-height:48px;border-radius:10px;border:1px solid #2E4A36;background:#18301F;color:#F4F0E4;font:inherit;padding:0 14px;margin:14px 0}
@@ -97,7 +99,7 @@ li span:last-child{white-space:nowrap;font-weight:500}
 </style>
 </head>
 <body>
-<header id="hd"><div class="hrow"><img src="assets/c31618e95b.png" alt="Montano" width="121" height="19"><span class="demo">demo</span><h1>Admin</h1></div></header>
+<header id="hd"><div class="hrow"><img src="assets/1a6e8144fe.webp" alt="Montano" width="121" height="19"><span class="demo">demo</span><h1>Admin</h1></div></header>
 <main id="app"></main>
 <script>
 (function(){
@@ -111,6 +113,20 @@ var CN={navy:'To‘q ko‘k',beige:'Bej',brown:'Jigarrang',grey:'Kulrang',black:
 var SZ=['M','L','XL','2XL','3XL','39','40','41','42','43','44'];
 function vName(v){if(/^k\d+$/.test(v))return 'Model №'+v.slice(1);return CN[v]||v||'—'}
 var ST={new:'Yangi',accepted:'Tasdiqlandi',called:'Tasdiqlandi',packed:'Qadoqlandi',shipped:'Yetkazishga berildi',delivered:'Yetkazildi',cancelled:'Bekor qilindi'};
+/* pick-up orders have their own words and skip the delivery step */
+function stName(o){if(o.method==='pickup'){if(o.status==='packed')return 'Olib ketishga tayyor';if(o.status==='delivered')return 'Olib ketildi'}return ST[o.status]||o.status}
+function nextOf(o){var p=o.method==='pickup';return {new:['Tasdiqlash','called','✅ '],called:[p?'Olib ketishga tayyor':'Qadoqlandi','packed','📦 '],accepted:[p?'Olib ketishga tayyor':'Qadoqlandi','packed','📦 '],packed:p?['Olib ketildi','delivered','✔️ ']:['Yetkazishga berildi','shipped','🚚 '],shipped:['Yetkazildi','delivered','✔️ ']}[o.status]}
+/* the phone number is the customer: which order of theirs is this (cancelled ones do not count).
+   The page gets only the latest 60 orders, so with a full list the exact number is not known and is not shown. */
+function regOf(o){var n=nthOf(o);return n>1?'Doimiy mijoz'+((D.orders||[]).length<60?' · '+n+'-buyurtmasi':''):''}
+function nthOf(o){if(o.status==='cancelled')return 0;var d=String(o.phone||'').replace(/\D/g,''),at=new Date(o.created_at),n=0;(D.orders||[]).forEach(function(x){if(x.status!=='cancelled'&&String(x.phone||'').replace(/\D/g,'')===d&&new Date(x.created_at)<=at)n++});return n}
+/* today: how long a new order has been waiting for the call; older orders: the date */
+function waitMin(o){return Math.max(0,Math.floor((Date.now()-new Date(o.created_at))/60000))}
+function timeOf(o){var d=new Date(o.created_at),same=d.toDateString()===new Date().toDateString();return (same?'':('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+' ')+hhmm(o.created_at)}
+function waitTag(o){if(o.status!=='new')return null;var m=waitMin(o),t=m<1?'hozir keldi':m<60?m+' daqiqa kutmoqda':m<1440?Math.floor(m/60)+' soat kutmoqda':Math.floor(m/1440)+' kun kutmoqda';return el('span','wait'+(m>=10?' late':''),t)}
+/* cancelling asks for a second tap */
+function cancelBtn(b,o){b.onclick=function(){if(b.dataset.sure){setStatus(o,'cancelled');return}b.dataset.sure='1';var l=b.textContent;b.textContent='Aniqmi? Yana bosing';hold=Date.now()+4000;setTimeout(function(){delete b.dataset.sure;b.textContent=l},4000)}}
+var hold=0;
 function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
 function rpc(fn,body){return fetch(API+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(r.status===401||r.status===403)throw new Error('forbidden');if(!r.ok){return r.text().then(function(x){if(/forbidden|42501/.test(x))throw new Error('forbidden');throw new Error('net')})}return r.status===204?null:r.json()})}
 function toast(t){var o=document.querySelector('.toast');if(o)o.remove();var n=el('div','toast',t);n.setAttribute('role','status');document.body.appendChild(n);setTimeout(function(){n.remove()},2800)}
@@ -123,7 +139,7 @@ function num(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' '
 function qty(pid,v,s){var a=D.stock||[];for(var i=0;i<a.length;i++){var r=a[i];if(r.pid===pid&&r.color===v&&r.size===s)return r.qty}return null}
 function waiting(){return (D.notify||[]).filter(function(n){return n.status==='waiting'})}
 function waitingFor(pid,v,s){return waiting().filter(function(n){return n.pid===pid&&n.color===v&&n.size===s}).length}
-function setStatus(o,s){var prev=o.status;o.status=s;draw();rpc('mt_owner_set_status',{p_key:code,p_id:o.id,p_status:s}).then(function(){toast(o.ref+': '+ST[s]);last={};poll(true)}).catch(function(){o.status=prev;draw();toast('Saqlanmadi, qayta urining')})}
+function setStatus(o,s){var prev=o.status;o.status=s;draw();rpc('mt_owner_set_status',{p_key:code,p_id:o.id,p_status:s}).then(function(){toast(o.ref+': '+stName(o));last={};poll(true)}).catch(function(){o.status=prev;draw();toast('Saqlanmadi, qayta urining')})}
 /* header: live dot and tabs */
 function chrome(){var nw=waiting().length,nn=(D.orders||[]).filter(function(o){return o.status==='new'}).length;
  document.title=(nn?'('+nn+') ':'')+'Montano · Admin';
@@ -132,32 +148,30 @@ function chrome(){var nw=waiting().length,nn=(D.orders||[]).filter(function(o){r
  [['bot','Bot',nn],['orders','Buyurtmalar',0],['stock','Qoldiq',0],['wait','Kutayotganlar',nw],['today','Bugun',0]].forEach(function(x){var b=el('button',null,x[1]);b.setAttribute('role','tab');b.setAttribute('aria-selected',String(tab===x[0]));if(x[2])b.appendChild(el('i',null,String(x[2])));b.onclick=function(){tab=x[0];draw();scrollTo(0,0)};nav.appendChild(b)})}
 /* Bot: Telegram-style feed of orders */
 function botText(o){var a=['🛍 Yangi buyurtma '+o.ref,''];(o.items||[]).forEach(function(it,i){a.push((i+1)+'. '+(it.n||'')+(it.a?' ('+it.a+')':'')+[it.m,it.c,it.s].filter(Boolean).map(function(x){return ', '+x}).join('')+(it.q>1?' × '+it.q:'')+' — '+(it.p||''))});
- a.push('','💰 Jami: '+o.total,'👤 '+o.name+', '+o.phone,(o.method==='pickup'?'🏬 Do‘kondan olib ketadi':'🚚 Yetkazib berish: '+(o.address||'manzil yo‘q')));if(o.comment)a.push('💬 '+o.comment);return a.join('\n')}
+ a.push('','💰 Jami: '+o.total,'👤 '+o.name+', '+o.phone+(regOf(o)?' · '+regOf(o):''),(o.method==='pickup'?'🏬 Do‘kondan olib ketadi':'🚚 Yetkazib berish: '+(o.address||'manzil yo‘q')));if(o.comment)a.push('💬 '+o.comment);return a.join('\n')}
 function vBot(){var c=el('div','chat'),h=el('div','chat-h'),t=el('div');t.appendChild(el('b',null,'Montano buyurtma boti'));t.appendChild(el('small',null,'bot · namoyish'));h.appendChild(el('div','ava','M'));h.appendChild(t);c.appendChild(h);
  var list=(D.orders||[]).slice().reverse();
- if(!list.length){c.appendChild(el('div','msg','Hozircha buyurtma yo‘q. Mijoz saytda «Buyurtmani do‘konga yuborish»ni bosishi bilan buyurtma shu yerga bot xabari bo‘lib keladi.'));return c}
- list.forEach(function(o){var m=el('div','msg'+(freshIds[o.id]?' fresh':''));m.appendChild(el('span','st '+o.status,ST[o.status]||o.status));m.appendChild(document.createTextNode('\n'+botText(o)));m.appendChild(el('span','t',hhmm(o.created_at)));c.appendChild(m);
+ if(!list.length){c.appendChild(el('div','msg','Hozircha buyurtma yo‘q. Mijoz saytda «Buyurtmani yuborish»ni bosishi bilan buyurtma shu yerga bot xabari bo‘lib keladi.'));return c}
+ list.forEach(function(o){var m=el('div','msg'+(freshIds[o.id]?' fresh':''));m.appendChild(el('span','st '+o.status,stName(o)));var wt=waitTag(o);if(wt)m.appendChild(wt);m.appendChild(document.createTextNode('\n'+botText(o)));m.appendChild(el('span','t',timeOf(o)));c.appendChild(m);
   var kb=el('div','kb');function btn(lbl,s,cls){var b=el('button',cls||null,lbl);b.onclick=function(){setStatus(o,s)};kb.appendChild(b)}
   var call=el('a',null,'📞 Qo‘ng‘iroq');call.href=telOf(o.phone);
-  if(o.status==='new'){btn('✅ Tasdiqlash','called');kb.appendChild(call);btn('❌ Bekor qilish','cancelled','no')}
-  else if(o.status==='called'||o.status==='accepted'){btn('📦 Qadoqlandi','packed');btn('❌ Bekor qilish','cancelled','no')}
-  else if(o.status==='packed'){btn('🚚 Yetkazishga berildi','shipped')}
-  else if(o.status==='shipped'){btn('✔️ Yetkazildi','delivered')}
-  else if(o.status==='cancelled'){btn('↩︎ Qayta ochish','new')}
+  var nx=nextOf(o);if(nx)btn(nx[2]+nx[0],nx[1]);if(o.status==='new')kb.appendChild(call);
+  if(o.status==='new'||o.status==='called'||o.status==='accepted'){btn('❌ Bekor qilish','cancelled','no');cancelBtn(kb.lastChild,o)}
+  if(o.status==='cancelled')btn('↩︎ Qayta ochish','new');
   if(kb.childNodes.length)c.appendChild(kb)});
  return c}
 /* Orders: cards */
 function vOrders(){var w=el('div'),list=D.orders||[];
  if(!list.length){var e=el('div','empty');e.appendChild(el('b',null,'Hozircha buyurtma yo‘q'));e.appendChild(document.createTextNode('Mijoz saytda buyurtma yuborishi bilan shu yerda paydo bo‘ladi.'));w.appendChild(e);return w}
- list.forEach(function(o){var c=el('article','card'),top=el('div','top');top.appendChild(el('span','ref',o.ref));top.appendChild(el('span','time',hhmm(o.created_at)));c.appendChild(top);c.appendChild(el('span','st '+o.status,ST[o.status]||o.status));
+ list.forEach(function(o){var c=el('article','card'),top=el('div','top');top.appendChild(el('span','ref',o.ref));top.appendChild(el('span','time',timeOf(o)));c.appendChild(top);c.appendChild(el('span','st '+o.status,stName(o)));var wt=waitTag(o);if(wt)c.appendChild(wt);
   var ul=el('ul');(o.items||[]).forEach(function(it){var li=el('li'),l=el('span');l.appendChild(document.createTextNode(String(it.n||'')));var bits=[it.a,it.m,it.c,it.s,(it.q>1?it.q+' ta':'')].filter(Boolean).join(', ');if(bits)l.appendChild(el('small',null,bits));li.appendChild(l);li.appendChild(el('span',null,String(it.p||'')));ul.appendChild(li)});c.appendChild(ul);
   var sum=el('div','sum');sum.appendChild(el('span',null,'Jami'));sum.appendChild(el('span',null,o.total));c.appendChild(sum);
-  var who=el('div','who'),a=el('div');a.appendChild(el('span','k','Mijoz: '));a.appendChild(document.createTextNode(o.name+', '));var tel=el('a',null,o.phone);tel.href=telOf(o.phone);a.appendChild(tel);who.appendChild(a);
+  var who=el('div','who'),a=el('div');a.appendChild(el('span','k','Mijoz: '));a.appendChild(document.createTextNode(o.name+', '));var tel=el('a',null,o.phone);tel.href=telOf(o.phone);a.appendChild(tel);a.appendChild(document.createTextNode(' '));if(regOf(o))a.appendChild(el('span','reg',regOf(o)));who.appendChild(a);
   var m=el('div');m.appendChild(el('span','k',o.method==='pickup'?'Olib ketadi: ':'Yetkazib berish: '));m.appendChild(document.createTextNode(o.method==='pickup'?'do‘kondan':(o.address||'manzil ko‘rsatilmagan')));who.appendChild(m);
   if(o.comment){var k=el('div');k.appendChild(el('span','k','Izoh: '));k.appendChild(document.createTextNode(o.comment));who.appendChild(k)}c.appendChild(who);
   var f=el('div','flow');function b(l,s,cls){var x=el('button',cls||null,l);x.onclick=function(){setStatus(o,s)};f.appendChild(x)}
-  var nxt={new:['Qo‘ng‘iroq qilindi','called'],called:['Qadoqlandi','packed'],accepted:['Qadoqlandi','packed'],packed:['Yetkazishga berildi','shipped'],shipped:['Yetkazildi','delivered']}[o.status];
-  if(nxt)b(nxt[0],nxt[1]);if(o.status!=='cancelled'&&o.status!=='delivered')b('Bekor qilish','cancelled','no');if(o.status==='cancelled')b('Qayta ochish','new','alt');if(f.childNodes.length)c.appendChild(f);
+  var nxt=nextOf(o);
+  if(nxt)b(nxt[0],nxt[1]);if(o.status!=='cancelled'&&o.status!=='delivered'){b('Bekor qilish','cancelled','no');cancelBtn(f.lastChild,o)}if(o.status==='cancelled')b('Qayta ochish','new','alt');if(f.childNodes.length)c.appendChild(f);
   w.appendChild(c)});return w}
 /* Stock: stands in for the CRM */
 function setQty(r,q){q=Math.max(0,Math.min(999,q));var prev=r.qty;r.qty=q;draw();rpc('mt_owner_set_stock',{p_key:code,p_pid:r.pid,p_color:r.color,p_size:r.size,p_qty:q}).then(function(){last.stock='';var n=waitingFor(r.pid,r.color,r.size);if(prev===0&&q>0&&n)toast(n+' kishi shu o‘lchamni kutmoqda: «Kutayotganlar»da xabar bering')}).catch(function(){r.qty=prev;draw();toast('Saqlanmadi, qayta urining')})}
@@ -189,7 +203,7 @@ function vToday(){var w=el('div'),d=new Date().toDateString(),os=(D.orders||[]).
  var r=el('button','ghost warn','Demo holatga qaytarish');r.onclick=function(){if(!armed){armed=true;r.textContent='Barcha buyurtma va so‘rovlar o‘chadi, qoldiq qaytadi. Yana bosing';setTimeout(function(){armed=false;r.textContent='Demo holatga qaytarish'},4000);return}armed=false;rpc('mt_owner_demo_reset',{p_key:code}).then(function(){last={};known=null;toast('Demo boshlang‘ich holatga qaytdi');poll(true)}).catch(function(){toast('Bajarilmadi')})};w.appendChild(r);
  var shop=location.href.replace(/owner\.html.*$/,''),sp=el('p','note');sp.appendChild(document.createTextNode('Mijoz sayti: '));var a=el('a',null,shop.replace(/^https?:\/\//,''));a.href=shop;a.target='_blank';a.rel='noopener';a.style.color='#C8A35A';sp.appendChild(a);w.appendChild(sp);return w}
 /* draw and poll */
-function draw(){chrome();app.textContent='';app.appendChild(tab==='bot'?vBot():tab==='orders'?vOrders():tab==='stock'?vStock():tab==='wait'?vWait():vToday());app.appendChild(el('p','note','Namoyish sahifasi. Montanoning rasmiy tizimi emas.'))}
+var drawn=0;function draw(){drawn=Date.now();chrome();app.textContent='';app.appendChild(tab==='bot'?vBot():tab==='orders'?vOrders():tab==='stock'?vStock():tab==='wait'?vWait():vToday());app.appendChild(el('p','note','Namoyish sahifasi. Montanoning rasmiy tizimi emas.'))}
 function poll(force){if(busy&&!force)return;busy=true;clearTimeout(timer);
  Promise.all([rpc('mt_owner_orders',{p_key:code}),rpc('mt_owner_stock',{p_key:code}),rpc('mt_owner_notify',{p_key:code})]).then(function(r){
   ok=true;var jo=JSON.stringify(r[0]),js=JSON.stringify(r[1]),jn=JSON.stringify(r[2]),ch=jo!==last.orders||js!==last.stock||jn!==last.notify;
@@ -198,7 +212,7 @@ function poll(force){if(busy&&!force)return;busy=true;clearTimeout(timer);
   if(known&&(nNew||nW>oW)){if(navigator.vibrate)try{navigator.vibrate(nNew?[120,60,120]:80)}catch(e){}ding();toast(nNew?'Yangi buyurtma keldi':'Yangi «Kelganda xabar bering» so‘rovi')}
   known={};(r[0]||[]).forEach(function(o){known[o.id]=1});
   D.orders=r[0]||[];D.stock=r[1]||[];D.notify=r[2]||[];last.orders=jo;last.stock=js;last.notify=jn;
-  var ae=document.activeElement;if(ch&&!(ae&&ae.closest&&ae.closest('.sz')))draw();else chrome()})
+  var ae=document.activeElement;if((ch||Date.now()-drawn>30000)&&Date.now()>hold&&!(ae&&ae.closest&&ae.closest('.sz')))draw();else chrome()})
  .catch(function(e){if(e.message==='forbidden'){try{sessionStorage.removeItem('mt-owner')}catch(x){}code='';gate('Kod noto‘g‘ri.');return}ok=false;if(!D.orders){D={orders:[],stock:null,notify:[]};draw()}else chrome()})
  .then(function(){busy=false;if(code)timer=setTimeout(poll,document.hidden?8000:3000)})}
 function start(){known=null;last={};D={orders:null,stock:null,notify:null};app.textContent='';poll(true)}
