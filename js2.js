@@ -260,9 +260,9 @@ a2:"Kiyib ko'rish va olib ketish",
 /* ================= HELPERS ================= */
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const NB=' ';
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const adr=()=>esc(BIZ.addr[S.lang]).replace(/\d+[- ]\S+, \d+$/,m=>`<span class="nw">${m}</span>`);
 /* Uzbek apostrophes: o‘ g‘ get U+2018, the tutuq belgisi gets U+2019 (both are in the embedded fonts) */
-const uzq=s=>s.replace(/([OoGg])'/g,'$1‘').replace(/'/g,'’');
+const uzq=s=>s.replace(/([OoGg])'/g,'$1‘').replace(/'/g,'’'),nam=s=>esc(uzq(String(s||'')));
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const DESK=()=>innerWidth>=1000;
 const by=id=>P.find(p=>p.id===id);
@@ -458,7 +458,7 @@ const I={
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>',
  moon:'<path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/>',
  store:'<path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6"/><path d="M10 20v-6h4v6"/>',
- mount:'<path d="M2 19l6.5-11 3.5 5 2.5-3.5L22 19"/>',chev:'<path d="M8 10l4 4 4-4"/>',
+ mount:'<path d="M2 19l6.5-11 3.5 5 2.5-3.5L22 19"/>',quiz:'<path d="M4 6.5l1.5 1.5L8.5 5M4 12.5l1.5 1.5 3-3M4 18.5l1.5 1.5 3-3M12 6.5h8M12 12.5h8M12 18.5h8"/>',chev:'<path d="M8 10l4 4 4-4"/>',
  zoom:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3M11 8.5v5M8.5 11h5"/>'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${I[n]}</svg>`;
 const src=(i,s)=>ASSET.mode==='inline'?((s==='t'&&ASSET.TH[i])||ASSET.IMG[i]):'assets/img/p'+i+'-'+(s==='t'?400:760)+'.webp';
@@ -494,7 +494,7 @@ function hsPop(L,cfg,k,full){const s=L.slots.find(x=>x.k===k),i=L.slots.indexOf(
   <div class="hp-a">${full?`<button class="lnk" data-a="ltoggle" data-l="${L.id}" data-k="${k}">${t(o.v.on?'lRemove':'lReturn')}</button><button class="lnk" data-a="lfocus" data-k="${k}">${t('lChoose')}</button>`:`<a class="lnk" href="#/look/${L.id}">${t('lCustom')}</a>`}<a class="lnk" href="#/p/${o.p.id}">${t('details')}</a></div></div>`}
 
 /* home page and footer live in scenes.js */
-function storeFacts(){return `<dl class="facts"><div><dt>${t('st1')}</dt><dd>${esc(BIZ.addr[S.lang])}</dd></div><div><dt>${t('st2')}</dt><dd>${t('daily')}, ${BIZ.open}–${BIZ.close}</dd></div>
+function storeFacts(){return `<dl class="facts"><div><dt>${t('st1')}</dt><dd>${adr()}</dd></div><div><dt>${t('st2')}</dt><dd>${t('daily')}, ${BIZ.open}–${BIZ.close}</dd></div>
  <div><dt>${t('phone')}</dt><dd><a href="tel:${BIZ.tel}">${BIZ.telShow}</a></dd></div><div><dt>Telegram</dt><dd>@${BIZ.tg}</dd></div>
  <div><dt>${t('st6')}</dt><dd>${t('f1')}</dd></div></dl>`}
 function storeActs(){return `<div class="acts"><a class="btn gold" href="tel:${BIZ.tel}">${ic('tel')}${t('callB')}</a>${tga(t('qHello'),'btn line',ic('tg')+t('stB'))}
@@ -548,7 +548,7 @@ function panelHTML(p){const sel=selOf(p),r=priceOf(p,sel.vid),sizes=sizesOf(p,se
  <fieldset class="fld" id="sizefld"><legend>${t('size')}${sel.size?': <b>'+sel.size+'</b>':''}</legend>
   <div class="szs">${sizes.map(s=>szBtn(p,vOf(p,sel.color,sel.vid),s,{act:'size',on:sel.size===s})).join('')}</div>
   ${mine&&!sizes.includes(mine)?`<p class="hint warn">${t('mineNA',{s:mine})}</p>`:''}
-  <p class="hint">${t('stLegend')} <button class="lnk" data-a="sizes" data-tab="guide" data-p="${p.id}">${ic('ruler')}${t('sizeGuide')}</button></p></fieldset>
+  <p class="hint">${t('stLegend')}</p><button class="lnk sg14" type="button" data-a="sizes" data-tab="guide" data-p="${p.id}">${ic('ruler')}${t('sizeGuide')}</button></fieldset>
  <p class="err" id="perr" role="alert"${sel.err?'':' hidden'}>${sel.err?t(sel.err):''}</p>
  <div class="pp-act"><button class="btn dark wide" data-a="add" data-id="${p.id}">${ic('bag')}${t('add')}</button>${wishBtn(p,'wishb')}</div>
  <div class="pp-links">${tga(askText('avail',p,sel),'lnk',ic('tg')+t('askAvail'))}${tga(askText('fit',p,sel),'lnk',ic('store')+t('askFit'))}<button class="lnk" data-a="share" data-id="${p.id}">${ic('share')}${t('share')}</button></div>
@@ -556,7 +556,7 @@ function panelHTML(p){const sel=selOf(p),r=priceOf(p,sel.vid),sizes=sizesOf(p,se
   <details open><summary>${t('aDesc')}</summary><p>${esc(S.lang==='ru'?p.dr:uzq(p.du))}</p></details>
   <details><summary>${t('a3')}</summary><p>${p.down?t('down'):t('compAsk')} ${p.down?'':tga(askText('avail',p,sel),'lnk',t('askTg'))}</p></details>
   <details><summary>${t('a1')}</summary><p>${t('a1p')}</p></details>
-  <details><summary>${t('a2')}</summary><p>${esc(BIZ.addr[S.lang])}. ${t('daily')}, ${BIZ.open}–${BIZ.close}. <a class="lnk" href="#/store">${t('store')}</a></p></details></div>`}
+  <details><summary>${t('a2')}</summary><p>${adr()}. ${t('daily')}, ${BIZ.open}–${BIZ.close}. <a class="lnk" href="#/store">${t('store')}</a></p></details></div>`}
 function buybarHTML(p){const sel=selOf(p);
  return `<div><b>${fmtR(priceOf(p,sel.vid))}</b><small>${sel.size?[sel.color?colName(sel.color):'',t('size')+' '+sel.size].filter(Boolean).join(' · '):p.models&&!sel.vid?t('eModel'):t('pick')}</small></div><button class="btn gold" data-a="add" data-id="${p.id}">${t(p.models&&!sel.vid?'pickM10':sel.size?'addS':'pickSize9')}</button>`}
 function vProduct(id){const p=by(id);if(!p)return vNotFound();
@@ -639,7 +639,7 @@ function cartHTML(){const n=cartCount();
 
 /* ================= CHECKOUT ================= */
 function sumHTML(){const tt=totals(S.cart);
- return `<h2 class="S">${t('yourOrder')}</h2><ul class="sm-l">${S.cart.map(l=>{const p=by(l.pid);return `<li><span class="ph">${pimg(lineThumb(l),'t','')}</span><div><b>${esc(nm(p))}</b><small>${variantText(l)}</small><small>${l.qty} × ${fmtR(priceOf(p,l.vid))}</small></div><b>${fmtR(lineSum(l))}</b></li>`}).join('')}</ul>
+ return `<h2 class="S">${t('yourOrder')}</h2><ul class="sm-l">${S.cart.map(l=>{const p=by(l.pid);return `<li><span class="ph">${pimg(lineThumb(l),'t','')}</span><div><p><b>${esc(nm(p))}</b><b>${fmtR(lineSum(l))}</b></p><small>${variantText(l)}</small>${l.qty>1?`<small>${l.qty} × ${fmtR(priceOf(p,l.vid))}</small>`:''}</div></li>`}).join('')}</ul>
  ${totalsHTML(tt)}<p class="hint">${t(S.draft.method==='pickup'?'sumPickup':'sumDelivery')}</p><p class="hint">${t('sumConfirm')}</p>
  <button class="lnk" data-a="cart">${t('editCart')}</button>`}
 function fieldErr(k){const e=S.draft.err[k];return `<p class="ferr" id="e-${k}" role="alert"${e?'':' hidden'}>${e?t(e):''}</p>`}
@@ -654,7 +654,7 @@ function vCheckout(){const d=S.draft;
  if(acc13&&d.acc!==acc13.phone){Object.assign(d,{acc:acc13.phone,phone:show13(acc13.phone),name:d.name||acc13.name,address:d.address||acc13.address,method:acc13.method});d.err={}}
  const inp=(k,type,ac,extra)=>`<div class="f${d.err[k]?' bad':''}"><label for="f-${k}">${t(k==='name'?'name':'phone')}</label><input id="f-${k}" name="${k}" type="${type}" autocomplete="${ac}" value="${esc(d[k])}" aria-describedby="e-${k}"${d.err[k]?' aria-invalid="true"':''} ${extra||''}>${fieldErr(k)}</div>`;
  return `<section class="page light"><div class="wrap co co12">
- <form class="co-f" id="cof" novalidate><h1 class="S">${t('coT')}</h1><p class="lead">${acc13&&acc13.name&&(acc13.address||acc13.method==='pickup')?t('coBack13',{n:esc(acc13.name)}):t('coLead')}</p>
+ <form class="co-f" id="cof" novalidate><h1 class="S">${t('coT')}</h1><p class="lead">${acc13&&acc13.name&&(acc13.address||acc13.method==='pickup')?t('coBack13',{n:nam(acc13.name)}):t('coLead')}</p>
   ${acc13?`<div class="me13">${av13(acc13)}<div><b>${show13(acc13.phone)}</b><small>${ic('check')}${t('ver13')}</small></div><button class="lnk" type="button" data-a="lgout13">${t('other13')}</button></div>`:''}
   ${inp('name','text','name','enterkeyhint="next"')}${acc13?'':inp('phone','tel','tel','class="tel12" inputmode="tel" placeholder="+998 90 123 45 67" maxlength="24" enterkeyhint="next"')+`<button class="lnk" type="button" data-a="lgin13">${t('lgCode13')}</button>`}
   <fieldset class="fld"><legend>${t('how')}</legend><div class="radios">${['delivery','pickup'].map(m=>`<label class="radio"><input type="radio" name="method" value="${m}"${d.method===m?' checked':''}><span><b>${t(m==='delivery'?'mDelivery':'mPickup')}</b><small>${t(m==='delivery'?'how1':'how2')}</small></span></label>`).join('')}</div></fieldset>
@@ -736,36 +736,36 @@ function vProfile13(){const row=(tag,i,l,x)=>`<li><${tag}>${ic(i)}<span>${l}${x?
   <div class="f"><label for="pfn13">${t('name')}</label><input id="pfn13" name="name" type="text" autocomplete="name" maxlength="60" value="${esc(a.name)}" aria-describedby="pfe13"><p class="ferr" id="pfe13" role="alert" hidden></p></div>
   <div class="f"><label for="pfa13">${t('addr')} <small>${t('optional')}</small></label><textarea id="pfa13" name="address" rows="2" maxlength="400" autocomplete="street-address">${esc(a.address)}</textarea></div>
   <div class="acts"><button class="btn gold" type="submit">${t('save13')}</button><button class="lnk" type="button" data-a="pfedit13">${t(a.name?'cancel13':'later13')}</button></div></form>`:
- `<h1 class="vh">${t('pf13')}</h1><div class="me13 big">${av13(a)}<div><b class="S">${a.name?esc(a.name):t('noName13')}</b><small>${show13(a.phone)}</small></div><button class="lnk" data-a="pfedit13">${t('edit')}</button></div>`}
+ `<h1 class="vh">${t('pf13')}</h1><div class="me13 big">${av13(a)}<div><b class="S">${a.name?nam(a.name):t('noName13')}</b><small>${show13(a.phone)}</small></div><button class="lnk" data-a="pfedit13">${t(a.name?'pfEd14':'pfAdd14')}</button></div>`}
  <ul>${row('a href="#/orders"','box',t('mine12'),open?open.ref+' · '+stName12(open):os.length?t('nOrd13',{n:os.length}):'')}${row('button data-a="sizes" data-tab="mine"','ruler',t('mySizes'),sz===t('zNone')?'':sz)}</ul>
- <h2>${t('more9')}</h2><ul>${row('a href="#/looks"','look',t('looks'))}${row('a href="#/stylist"','grid',t('stylist'))}${row('a href="#/store"','store',t('store'))}</ul>
+ <h2>${t('more9')}</h2><ul>${row('a href="#/looks"','look',t('looks'))}${row('a href="#/stylist"','quiz',t('stylist'))}${row('a href="#/store"','store',t('store'))}</ul>
  <h2>${t('modeT8')}</h2><div class="seg8" role="group" aria-label="${t('modeT8')}">${[['day','sun'],['night','moon']].map(([m,i])=>`<button data-a="theme" data-v="${m}" aria-pressed="${(m==='night')===NIGHT()}">${ic(i)}${t(m+'T8')}</button>`).join('')}</div>
  <h2>${t('langT8')}</h2><div class="seg8" role="group" aria-label="${t('langA')}">${[['uz','O‘zbekcha'],['ru','Русский']].map(([l,n])=>`<button data-a="lang" data-l="${l}" lang="${l}" aria-pressed="${S.lang===l}">${n}</button>`).join('')}</div>
  ${a?`<div class="ex13"><button class="lnk" data-a="lgout13">${t('out13')}</button><button class="lnk" data-a="pfdel13">${t('del13')}</button><p class="hint">${t('outP13')}</p></div>`:''}</div></section>`}
 
 /* ================= SENT ORDERS =================
    One button sends the order. This phone keeps the order number, the items and whose order it is. */
-const ORD12='montano-orders-1';let busy12=false,pend12=null,trT12=null;
+const ORD12='montano-orders-1',PEN14='montano-pend-1';let busy12=false,trT12=null,pend12=(p=>p&&typeof p==='object'&&/^[0-9a-f-]{36}$/.test(p.id)&&p.rec&&/^M-[0-9A-F]{5}$/.test(p.rec.ref)&&Array.isArray(p.rec.lines)&&Date.now()-p.rec.at<2592e5?p:null)(LS.get(PEN14));const keep14=p=>{pend12=p;if(p)LS.set(PEN14,p);else try{localStorage.removeItem(PEN14)}catch(e){}};
 const DONE12=['delivered','cancelled','gone'];
 const TR12=m=>m==='pickup'?['new','called','packed','delivered']:['new','called','packed','shipped','delivered'];
 function orders12(){const a=LS.get(ORD12);return (Array.isArray(a)?a:[]).filter(o=>o&&typeof o.ref==='string'&&/^M-[0-9A-F]{5}$/.test(o.ref)&&Array.isArray(o.lines)).slice(0,20).map(o=>({ref:o.ref,u:String(o.u||''),g:!!o.g,ph4:String(o.ph4||'').slice(0,4),at:+o.at||0,st:String(o.st||'new'),method:o.method==='pickup'?'pickup':'delivery',total:String(o.total||'').slice(0,60),lines:o.lines.map(cleanLine).filter(Boolean)}))}
-const saveOrders12=a=>LS.set(ORD12,a.slice(0,20));
+const saveOrders12=a=>LS.set(ORD12,a.slice(0,20)),addOrder14=r=>saveOrders12([r,...orders12().filter(x=>x.ref!==r.ref)]),tot14=o=>esc(o.total.replace(/so[‘'’]m|сум/g,t('cur')));
 const st12=o=>o.st==='accepted'?'called':o.st;
 const stName12=o=>{const k=st12(o);return t(o.method==='pickup'&&(k==='packed'||k==='delivered')?'tp_'+k:'tr_'+k)};
 const when12=at=>{const d=new Date(at),z=n=>String(n).padStart(2,'0');return z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+d.getFullYear()+', '+z(d.getHours())+':'+z(d.getMinutes())};
-const key12=o=>JSON.stringify([o.name,o.phone,o.method,o.address,o.comment,o.lines]);
+const key12=o=>{const j=JSON.stringify([o.name,o.phone,o.method,o.address,o.comment,o.lines]);return hash6(j)+'.'+hash6(j+j.length)+'.'+j.length};
 /* iPhones before iOS 15.4 have no crypto.randomUUID; without this they could not send an order */
 const uuid13=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 async function post12(o){const A=window.MT_API,key=key12(o);
- if(!pend12||pend12.key!==key)pend12={key,id:uuid13()}; /* the same order keeps its id, so a retry never creates a second one */
- const ref='M-'+pend12.id.slice(0,5).toUpperCase(),total=fmtR(totals(o.lines));
+ if(!pend12||pend12.key!==key){const id=uuid13();keep14({key,id,rec:{ref:'M-'+id.slice(0,5).toUpperCase(),ph4:o.phone.slice(-4),at:Date.now(),st:'new',method:o.method,total:fmtR(totals(o.lines)),lines:o.lines.map(l=>({pid:l.pid,vid:l.vid,color:l.color,size:l.size,qty:l.qty})),u:acc13?acc13.phone:'',g:!acc13}})} /* the same order keeps its id, so a retry never creates a second one */
+ const rec=pend12.rec,ref=rec.ref,total=rec.total;
  const items=o.lines.map(l=>{const p=by(l.pid);return {pid:p.id,cv:vOf(p,l.color,l.vid),n:nm(p),a:artOf(p),m:p.models?modelName(p,l.vid):'',c:l.color?colName(l.color):'',s:l.size,q:l.qty,p:fmtR(lineSum(l))}});
  const row={id:pend12.id,ref,lang:S.lang==='ru'?'ru':'uz',name:o.name,phone:o.phoneShow,method:o.method,address:o.address,comment:o.comment,pin:null,items,total};
  const c=new AbortController(),tm=setTimeout(()=>c.abort(),15000);
  try{const r=await fetch(A.u+'/rest/v1/mt_orders',{method:'POST',signal:c.signal,headers:{apikey:A.k,Authorization:'Bearer '+A.k,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
   if(!r.ok&&r.status!==409){const x=await r.text().catch(()=>'');throw Error(/sold_out/.test(x)?'sold':'net')}
  }finally{clearTimeout(tm)}
- return {ref,ph4:o.phone.slice(-4),at:Date.now(),st:'new',method:o.method,total,lines:o.lines.map(l=>({pid:l.pid,vid:l.vid,color:l.color,size:l.size,qty:l.qty}))}}
+ rec.at=Date.now();return rec} /* did an order whose answer got lost reach the shop after all? */ async function came14(){const A=window.MT_API,c=new AbortController(),tm=setTimeout(()=>c.abort(),9000);try{const q=await fetch(A.u+'/rest/v1/rpc/mt_order_status',{method:'POST',signal:c.signal,headers:{apikey:A.k,Authorization:'Bearer '+A.k,'Content-Type':'application/json'},body:JSON.stringify({p_ref:pend12.rec.ref,p_phone4:pend12.rec.ph4})});if(!q.ok)throw Error('net');const a=await q.json();return Array.isArray(a)&&!!a[0]}finally{clearTimeout(tm)}} /* it did: it goes into "my orders", its pieces leave the bag; what was added later stays */ function done14(note){const r=pend12.rec;keep14(null);addOrder14(r);r.lines.forEach(l=>{const c=S.cart.find(x=>keyOf(x)===keyOf(l));if(c){c.qty-=l.qty;if(c.qty<1)S.cart.splice(S.cart.indexOf(c),1)}});S.editKey=null;S.sent=r.ref;S.note14=note?r.ref:'';S.draft=newDraft13();Object.assign(LG,{guest:false,step:'phone',phone:'',code:'',err:'',demo:''});keepLG13();save();updCounts();busy12=false;if(parse().a==='checkout')location.replace('#/order/'+r.ref);else toast(t('came14',{r:r.ref}),{a:'orders12',l:t('track12')})} async function settle14(){if(!pend12||busy12||!window.MT_API)return;try{if(await came14()&&pend12&&!busy12)done14(true)}catch(e){}}
 /* how many of this line the shop has; null when the stock is unknown */
 const have12=l=>{const p=by(l.pid);return qtyOf(p,vOf(p,l.color,l.vid),l.size)};
 const short12=l=>{const q=have12(l);return q!=null&&q<l.qty};
@@ -773,30 +773,30 @@ function btn12(){$$('.send12').forEach(b=>{b.disabled=busy12;b.textContent=t(bus
 async function send12(){const d=S.draft,p=normPhone(d.phone);busy12=true;d.fail='';const e=$('#sende12');if(e)e.hidden=true;btn12();
  const o={method:d.method,name:d.name.trim(),phoneShow:p.show,phone:p.e164,address:d.method==='delivery'?d.address.trim().slice(0,400):'',comment:d.comment.trim().slice(0,500),lines:S.cart.map(l=>Object.assign({},l))};
  try{STK.off=false;await Promise.race([loadStock(),new Promise(r=>setTimeout(r,2500))]);
-  /* a retry of an order that may already have arrived must not be stopped by the stock it took itself */
-  if(!(pend12&&pend12.key===key12(o))&&S.cart.some(short12))throw Error('sold');
-  const rec=await post12(o);pend12=null;Object.assign(rec,acc13?{u:acc13.phone,g:false}:{u:'',g:true});saveOrders12([rec,...orders12().filter(x=>x.ref!==rec.ref)]);
+  /* an earlier try without an answer: if it arrived, it is this order, and nothing is sent again */
+  if(pend12){const same=pend12.key===key12(o);if(await came14())return done14(!same);if(!same)keep14(null)} if(S.cart.some(short12))throw Error('sold');
+  const rec=await post12(o);keep14(null);addOrder14(rec);S.sent=rec.ref;S.note14='';
   if(acc13){acc13.name=o.name;acc13.method=o.method;if(o.address)acc13.address=o.address;saveAcc13()}Object.assign(LG,{guest:false,step:'phone',phone:'',code:'',err:'',demo:''});keepLG13();
   S.cart=[];S.editKey=null;S.draft=newDraft13();save();updCounts();busy12=false;
   if(parse().a==='checkout')location.replace('#/order/'+rec.ref);else toast(t('doneH12')+' · '+rec.ref,{a:'orders12',l:t('track12')});
- }catch(x){busy12=false;d.fail=x.message==='sold'?'eSold12':'eSend12';btn12();const m=$('#sende12');if(m){m.textContent=t(d.fail);m.hidden=false}
+ }catch(x){busy12=false;if(x.message==='sold')keep14(null);d.fail=x.message==='sold'?'eSold12':'eSend12';btn12();const m=$('#sende12');if(m){m.textContent=t(d.fail);m.hidden=false}
   toast(t(d.fail));if(x.message==='sold'&&parse().a==='checkout'){STK.off=false;loadStock();openCart()}}}
-function steps12(o){const a=TR12(o.method),i=a.indexOf(st12(o));
- return `<ol class="st12">${a.map((k,j)=>`<li class="${j<i||(j===i&&k==='delivered')?'done':j===i?'now':''}"${j===i?' aria-current="step"':''}><i>${j<i||(j===i&&k==='delivered')?ic('check'):''}</i><span>${stName12({st:k,method:o.method})}${j===i&&k==='new'?`<small>${t('next12')}</small>`:''}</span></li>`).join('')}</ol>`}
-const lines12=o=>`<ul class="sm-l">${o.lines.map(l=>{const p=by(l.pid);return `<li><a class="ph" href="#/p/${p.id}" aria-label="${esc(nm(p))}">${pimg(lineThumb(l),'t','')}</a><div><b>${esc(nm(p))}</b><small>${variantText(l)}${l.qty>1?' · × '+l.qty:''}</small></div><b>${fmtR(lineSum(l))}</b></li>`}).join('')}</ul>`;
-function ordBody12(o){const k=st12(o);
- return `${k==='gone'?`<p class="hint">${t('gone12')}</p>`:k==='cancelled'?`<p class="notice">${t('trCancel')}</p>`:steps12(o)}`}
+function steps12(o,fresh){const a=TR12(o.method),i=a.indexOf(st12(o));
+ return `<ol class="st12">${a.map((k,j)=>`<li class="${j<i||(j===i&&k==='delivered')?'done':j===i?'now':''}"${j===i?' aria-current="step"':''}><i>${j<i||(j===i&&k==='delivered')?ic('check'):''}</i><span>${stName12({st:k,method:o.method})}${j===i&&k==='new'&&!fresh?`<small>${t('next12')}</small>`:''}</span></li>`).join('')}</ol>`}
+const lines12=o=>`<ul class="sm-l">${o.lines.map(l=>{const p=by(l.pid);return `<li><a class="ph" href="#/p/${p.id}" aria-label="${esc(nm(p))}">${pimg(lineThumb(l),'t','')}</a><div><p><b>${esc(nm(p))}</b><b>${fmtR(lineSum(l))}</b></p><small>${variantText(l)}${l.qty>1?' · × '+l.qty:''}</small></div></li>`}).join('')}</ul>`;
+function ordBody12(o,fresh){const k=st12(o);
+ return `${k==='gone'?`<p class="hint">${t('gone12')}</p>`:k==='cancelled'?`<p class="notice">${t('trCancel')}</p>`:steps12(o,fresh)}`}
 function vOrder(ref){const all=mine13(),o=ref?all.find(x=>x.ref===ref):all[0];
  if(!o)return S.cart.length&&!ref?vCheckout():vOrders12();
- const fresh=Date.now()-o.at<120000&&st12(o)==='new';
- return `<section class="page light"><div class="wrap or12"><div class="or-h">${fresh?`<span class="ok12">${ic('check')}</span>`:''}<h1 class="S">${fresh?t('doneH12'):t('ordN12',{r:o.ref})}</h1><p class="lead">${fresh?t('doneP12'):when12(o.at)}</p></div>
- <div class="rf12"><span>${t('num12')}</span><b>${o.ref}</b><button class="lnk" data-a="copy" data-v="${o.ref}" data-ok="${esc(t('numOk12'))}">${ic('copy')}${t('copy12')}</button></div>
- <div id="ost12" data-ref="${o.ref}" aria-live="polite">${ordBody12(o)}</div>
- <div class="co-s">${lines12(o)}<p class="tot"><span>${t('total')}</span><b>${esc(o.total)}</b></p><p class="hint">${o.method==='pickup'?t('mPickup')+': '+esc(BIZ.addr[S.lang])+'. '+t('daily')+', '+BIZ.open+'–'+BIZ.close:t('delivAsk')}</p></div>
+ const fresh=S.sent===o.ref&&st12(o)==='new',cp=l=>`<button class="lnk" data-a="copy" data-v="${o.ref}" data-ok="${esc(t('numOk12'))}">${ic('copy')}${t(l)}</button>`;
+ return `<section class="page light"><div class="wrap or12"><div class="or-h">${fresh?`<span class="ok12">${ic('check')}</span>`:''}<h1 class="S">${fresh?t('doneH12'):t('ordN12',{r:`<span class="rn14">${o.ref}</span>`})}</h1><p class="lead">${fresh?t('doneP12'):when12(o.at)}</p>${S.note14===o.ref?`<p class="notice">${t('cameP14')}</p>`:''}${fresh?'':cp('cpN14')}</div>
+ ${fresh?`<div class="rf12"><span>${t('num12')}</span><b>${o.ref}</b>${cp('copy12')}</div>`:''}
+ <div id="ost12" data-ref="${o.ref}" aria-live="polite">${ordBody12(o,fresh)}</div>
+ <div class="co-s">${lines12(o)}<p class="tot"><span>${t('total')}</span><b>${tot14(o)}</b></p><p class="hint">${o.method==='pickup'?t('mPickup')+': '+adr()+'. '+t('daily')+', '+BIZ.open+'–'+BIZ.close:t('delivAsk')}</p></div>
  <div class="acts"><a class="btn dark" href="#/catalog">${t('again')}</a><a class="btn line dk" href="#/orders">${t('mine12')}</a></div><p class="hint">${t('demo12')}</p></div></section>`}
 function vOrders12(){const a=mine13();if(!acc13&&!a.length)return `<section class="page light"><div class="wrap or12">${lg13()}</div></section>`;
  return `<section class="page light"><div class="wrap or12"><header class="ph1"><h1 class="S">${t('mine12')}</h1></header>
- ${a.length?`<ul class="ol12">${a.map(o=>`<li><a href="#/order/${o.ref}"><span class="o-t"><b>${o.ref}</b><em class="s-${st12(o)}" data-st="${o.ref}">${st12(o)==='gone'?t('goneS12'):stName12(o)}</em></span><span class="o-i">${o.lines.slice(0,4).map(l=>`<span class="ph">${pimg(lineThumb(l),'t','')}</span>`).join('')}</span><span class="o-t"><small>${when12(o.at)}</small><b>${esc(o.total)}</b></span></a>${o.lines.length?`<button class="lnk" data-a="rep12" data-r="${o.ref}">${ic('bag')}${t('rep12')}</button>`:''}</li>`).join('')}</ul><p class="hint">${t('keepN12')}</p>`:
+ ${a.length?`<ul class="ol12">${a.map(o=>`<li><a href="#/order/${o.ref}"><span class="o-t"><b>${o.ref}</b><em class="s-${st12(o)}" data-st="${o.ref}">${st12(o)==='gone'?t('goneS12'):stName12(o)}</em></span><span class="o-i">${o.lines.slice(0,4).map(l=>`<span class="ph">${pimg(lineThumb(l),'t','')}</span>`).join('')}</span><span class="o-t"><small>${when12(o.at)}</small><b>${tot14(o)}</b></span></a>${o.lines.length?`<button class="lnk" data-a="rep12" data-r="${o.ref}">${ic('bag')}${t('rep12')}</button>`:''}</li>`).join('')}</ul><p class="hint">${t('keepN12')}</p>`:
  `<div class="empty e9">${ic('bag')}<h2 class="S">${t('noOrd12')}</h2><p>${t('noOrdP12')}</p><a class="btn dark" href="#/catalog">${t('emptyB')}</a></div>`}</div></section>`}
 /* ask the shop for the status: every 4 s on an open order, 8 s on the list; stops on other pages and when an order is closed */
 async function track12(){clearTimeout(trT12);const r=parse(),A=window.MT_API;if(!A||!['order','orders'].includes(r.a))return;
@@ -928,7 +928,7 @@ function scell(p){const im=cardImgs(p);
  return `<a class="cell" href="#/p/${p.id}" data-cur="${x('open')}"><div class="cim"><img loading="lazy" decoding="async" src="${src(im[0],'t')}" alt="${esc(nm(p))}">${im[1]!=null?`<img class="b" loading="lazy" decoding="async" src="${src(im[1],'t')}" alt="">`:''}</div><div class="cl"><span class="cn">${esc(nm(p))}</span><span class="cpz num">${shortPrice(p)}</span></div></a>`}
 function footer(){return `<footer class="vft v3"><div class="vft-in">${topo(21)}<img src="${ASSET.FULL}" alt="Montano" width="250" height="125" loading="lazy"><h2><span class="G">${x('ftA')}</span><span class="S gd">${x('ftB')}</span></h2>
  <div class="fa">${tga(t('qHello'),'btn gold',t('stB')+ic('arr'))}</div>
- <div class="fgr"><div><span class="cap">${t('store')}</span>${esc(BIZ.addr[S.lang])}<br>${t('daily')}, ${BIZ.open}–${BIZ.close}</div><div><span class="cap">${t('ftOrder')}</span>@${BIZ.tg}<br><a href="tel:${BIZ.tel}">${BIZ.telShow}</a></div><div><span class="cap">${t('st6')}</span>${t('f1')}</div></div>
+ <div class="fgr"><div><span class="cap">${t('store')}</span>${adr()}<br>${t('daily')}, ${BIZ.open}–${BIZ.close}</div><div><span class="cap">${t('ftOrder')}</span>@${BIZ.tg}<br><a href="tel:${BIZ.tel}">${BIZ.telShow}</a></div><div><span class="cap">${t('st6')}</span>${t('f1')}</div></div>
  <div class="flinks"><a href="#/stylist">${t('stylist')}</a><button data-a="sizes" data-tab="mine">${t('mySizes')}</button><a href="#/manager">${t('mgrLink')}</a></div>
  <div class="vfine">${t('coop')}: @${BIZ.tgCoop}<br>${t('fine')}</div></div></footer>`}
 
@@ -1108,7 +1108,7 @@ function setTheme(m){if((m==='night')===NIGHT())return;
   if(['','profile'].includes(parse().a))rerender();else{document.body.classList.toggle('rd',NIGHT());keepFocus(chrome)}};
  if(document.startViewTransition&&!RM())document.startViewTransition(swap);else swap()}
 let prev={a:null,b:''},catY=null,fx=null,first=true;
-function titleFor(r){const p=r.a==='p'&&by(r.b),L=r.a==='look'&&lookBy(r.b);
+function titleFor(r){const p=r.a==='p'&&by(r.b),L=r.a==='look'&&lookBy(r.b);if(r.a==='order'&&/^M-[0-9A-F]{5}$/.test(r.b))return t('ordN12',{r:r.b})+' — Montano';
  const k={catalog:'catalog',looks:'looks',store:'store',saved:'saved',checkout:'coT',order:'mine12',manager:'mgrLink',stylist:'styH',profile:'pf13',orders:'mine12'}[r.a];
  return (p?nm(p)+' — ':L?nm(L)+' — ':k?t(k)+' — ':'')+'Montano'}
 function chrome(){const r=parse(),n=cartCount(),on=a=>(a==='catalog'&&(r.a==='catalog'||r.a==='p'))||(a==='looks'&&(r.a==='looks'||r.a==='look'))||a===r.a;
@@ -1129,7 +1129,7 @@ function render(o){o=o||{};const r=parse(),v=Object.prototype.hasOwnProperty.cal
  if(r.a==='p'){initGallery();const p=by(r.b);if(p&&!o.keep){S.recent=[p.id,...S.recent.filter(x=>x!==p.id)].slice(0,8);save()}}
  if(r.a==='order'||r.a==='orders')track12();if($('#lg13')){boxes13();tick13();if(LG.step==='code'&&LG.demo)smsOn13(LG.demo)}else smsOff13();
  toY(o.keep?y:(o.restore||0),!o.keep);motion(r,!o.keep)}
-function onHash(){const r=parse();
+function onHash(){const r=parse();if(r.a!=='order')S.sent=S.note14='';
  if(prev.a==='look'&&['fit','compare','p'].includes(r.a))return5={id:prev.b,y:scrollY};if(prev.a==='catalog'&&r.a==='p')catY=scrollY;
  const restore=r.a==='look'&&return5?.id===r.b&&['fit','compare','p'].includes(prev.a)?return5.y:r.a==='catalog'&&prev.a==='p'&&catY!=null?catY:0;if(r.a==='catalog')catY=null;
  OV.closeAll(true);render({restore});prev=r;
@@ -1278,7 +1278,7 @@ const ACT={
  lgout13(){signOut13();render({keep:true});toY(0);toast(t('outOk13'))},
  pfedit13(){LG.edit=!LG.edit;render({keep:true});const f=$('#pfn13');if(f)f.focus({preventScroll:true})},
  pfdel13(el){if(!el.dataset.sure){el.dataset.sure='1';el.textContent=t('delQ13');setTimeout(()=>{if(document.contains(el)){delete el.dataset.sure;el.textContent=t('del13')}},4000);return}
-  const p=acc13&&acc13.phone;signOut13();const a=accs13();delete a.list[p];LS.set(ACC13,a);saveOrders12(orders12().filter(o=>o.u!==p));render({keep:true});toY(0);toast(t('delOk13'))},
+  const p=acc13&&acc13.phone;signOut13();const a=accs13();delete a.list[p];LS.set(ACC13,a);keep14(null);saveOrders12(orders12().filter(o=>o.u!==p));render({keep:true});toY(0);toast(t('delOk13'))},
  rep12(el){const o=mine13().find(x=>x.ref===el.dataset.r);if(!o)return;const l=o.lines.filter(x=>!lineOut(x));if(!l.length||!cartAdd(l))return toast(t('repNo12'));updCounts();openCart(el);toast(t(l.length<o.lines.length?'repSome12':'added'))},
  tg(){},
  mgr(el){S.mgr.status=S.mgr.status===el.dataset.s?'new':el.dataset.s;rerender()},
@@ -1604,7 +1604,7 @@ function recHTML(p){const sel=selOf(p),L=lookFor6(p,sel.color),out=[];
 const _selOf6=selOf;selOf=function(p){const n=!S.sel[p.id],sel=_selOf6(p);if(n&&sel.size&&stOf(p,vOf(p,sel.color,sel.vid),sel.size)==='out')sel.size='';return sel};
 const _ladd6=ACT.ladd;ACT.ladd=(el,e)=>{const c=lcfg(el.dataset.l);Object.values(c.slots).forEach(v=>{if(v.on&&v.size&&stOf(by(v.pid),v.color,v.size)==='out')v.size=''});return _ladd6(el,e)};
 /* first stock read; polling starts only if the server answers */
-setTimeout(loadStock,1200);
+setTimeout(loadStock,1200);setTimeout(settle14,1600);
 
 /*V7*/
 /* ================= V7 · ZARA-STYLE BROWSING (Session C) ================= */
@@ -1626,11 +1626,11 @@ Object.assign(T.uz,{art7:'Artikul',new7:'Yangi',grid7:'Katta rasmlar',pop7:'Tez 
  seen7:"Siz ko'rgan kiyimlar",fit7:'Bunga mos keladi',later7:'Keyinroq olaman',laterT7:"«Saqlanganlar»ga o'tkazildi",tile7:"Obrazni ko'rish"});
 Object.assign(T.ru,{pf13:"Профиль",lgH13:"Ваш номер телефона",lgHp13:"Вход в профиль",lgPc13:"Отправим на него код, пароль не нужен. Это только в первый раз: потом данные уже будут заполнены.",lgPp13:"Достаточно номера телефона, пароль не нужен. Заказы, адрес и размеры будут в одном месте.",lgPo13:"Введите номер, чтобы увидеть свои заказы.",lgGet13:"Получить код",lgCH13:"Введите код",lgCP13:"Код из 4 цифр отправлен на номер {p}.",lgChg13:"Изменить номер",lgCL13:"Код подтверждения, 4 цифры",lgOk13:"Подтвердить",lgChk13:"Проверяем…",lgIn13:"Код не пришёл? Отправить ещё раз можно через {s}.",lgRe13:"Отправить код ещё раз",lgReOk13:"Новый код отправлен",lgSkipP13:"Код всё равно не приходит? Закажите без кода: магазин позвонит и подтвердит.",lgSkip13:"Продолжить без кода",lgCode13:"Войти по коду",eCode13:"Неверный код. Осталось попыток: {n}.",eCodeL13:"Введите 4 цифры.",eOld13:"Время кода истекло. Получите новый.",eMany13:"Слишком много неверных попыток. Получите новый код.",eNet13:"Код не отправился. Проверьте интернет и нажмите ещё раз.",demoSms13:"Демонстрация: настоящее SMS не отправляется, код появится вверху этого экрана.",smsT13:"Демо-SMS",smsP13:"Montano: код {c}",smsB13:"Нажмите, чтобы ввести",ver13:"Номер подтверждён",other13:"Другой номер",coBack13:"{n}, данные уже заполнены. Проверьте и отправьте.",coPriv13:"Имя, телефон и адрес отправляются вместе с заказом и хранятся в вашем профиле на этом телефоне.",nameQ13:"Как вас зовут?",nameP13:"Магазин обратится к вам по имени, когда позвонит.",save13:"Сохранить",saved13:"Сохранено",cancel13:"Отмена",later13:"Позже",noName13:"Имя не указано",nOrd13:"Всего: {n}",out13:"Выйти из профиля",outOk13:"Вы вышли из профиля",outP13:"Войдёте снова с этим номером на этом телефоне, и всё будет на месте.",inOk13:"Номер подтверждён",del13:"Удалить мои данные",delQ13:"Точно? Нажмите ещё раз",delOk13:"Ваши данные удалены с этого телефона",
  send12:'Отправить заказ',sending12:'Отправляем…',eSend12:'Заказ не отправился. Проверьте интернет и нажмите ещё раз: второй заказ не появится.',eSold12:'Пока вы оформляли, одной из вещей стало меньше. Проверьте корзину.',left12:'Осталось только {n} шт. Уменьшите количество.',
- doneH12:'Заказ отправлен',doneP12:'Магазин позвонит вам, чтобы подтвердить заказ. Статус на этой странице обновляется сам.',ordN12:'Заказ {r}',num12:'Номер заказа',copy12:'Копировать',numOk12:'Номер скопирован',next12:'Ждём звонка магазина',mine12:'Мои заказы',track12:'Следить',rep12:'Заказать ещё раз',repNo12:'Этих вещей сейчас нет в наличии.',repSome12:'Добавили то, что есть в наличии.',
+ doneH12:'Заказ отправлен',doneP12:'Магазин позвонит вам, чтобы подтвердить заказ. Статус на этой странице обновляется сам.',ordN12:'Заказ {r}',num12:'Номер заказа',copy12:'Копировать',numOk12:'Номер скопирован',next12:'Ждите звонка из магазина',cpN14:'Скопировать номер',pfEd14:'Изменить имя и адрес',pfAdd14:'Добавить имя и адрес',came14:'Ваш заказ дошёл: {r}',cameP14:'Связь прервалась, но заказ дошёл. Если нужно что-то изменить, скажите об этом, когда магазин позвонит.',mine12:'Мои заказы',track12:'Следить',rep12:'Заказать ещё раз',repNo12:'Этих вещей сейчас нет в наличии.',repSome12:'Добавили то, что есть в наличии.',
  noOrd12:'Заказов пока нет',noOrdP12:'Здесь появятся ваши заказы и их статус.',keepN12:'Список хранится только на этом телефоне.',gone12:'Этого заказа больше нет в системе: демонстрацию вернули в начальное состояние.',goneS12:'В архиве',demo12:'Это демонстрация: заказ не попадает в настоящий магазин.',tp_packed:'Готов к выдаче',tp_delivered:'Получен',sim11:'Похожее в наличии',try11:'Попробуйте «пальто» или «кардиган».',pickM10:'Выбрать модель',back10:'Назад',filter9:'Фильтр',view9:'Вид',pickSize9:'Выбрать размер',emptyP9:'Добавьте вещь, и она появится здесь.',savedH9:'Пока ничего не сохранено',newH9:'Новинки',all9:'Смотреть все',more9:'Ещё'});
 Object.assign(T.uz,{pf13:"Profil",lgH13:"Telefon raqamingiz",lgHp13:"Profilga kirish",lgPc13:"Shu raqamga kod yuboramiz, parol kerak emas. Bu faqat birinchi safar: keyin ma'lumotlaringiz tayyor turadi.",lgPp13:"Telefon raqami yetarli, parol kerak emas. Buyurtmalaringiz, manzilingiz va o'lchamlaringiz bir joyda turadi.",lgPo13:"Buyurtmalaringizni ko'rish uchun raqamingizni kiriting.",lgGet13:"Kod olish",lgCH13:"Kodni kiriting",lgCP13:"{p} raqamiga 4 xonali kod yuborildi.",lgChg13:"Raqamni o'zgartirish",lgCL13:"Tasdiqlash kodi, 4 ta raqam",lgOk13:"Tasdiqlash",lgChk13:"Tekshirilmoqda…",lgIn13:"Kod kelmadimi? {s} dan keyin qayta yuborish mumkin.",lgRe13:"Kodni qayta yuborish",lgReOk13:"Yangi kod yuborildi",lgSkipP13:"Kod baribir kelmayaptimi? Kodsiz buyurtma bering: do'kon qo'ng'iroq qilib tasdiqlaydi.",lgSkip13:"Kodsiz davom etish",lgCode13:"Kod bilan kirish",eCode13:"Kod noto'g'ri. Yana {n} marta urinib ko'rishingiz mumkin.",eCodeL13:"4 ta raqamni kiriting.",eOld13:"Kodning vaqti o'tdi. Yangi kod oling.",eMany13:"Juda ko'p noto'g'ri urinish. Yangi kod oling.",eNet13:"Kod yuborilmadi. Internetni tekshirib, yana bosing.",demoSms13:"Namoyish: haqiqiy SMS yuborilmaydi, kod shu ekranning tepasida chiqadi.",smsT13:"Namoyish SMS",smsP13:"Montano: kod {c}",smsB13:"Kiritish uchun bosing",ver13:"Raqam tasdiqlangan",other13:"Boshqa raqam",coBack13:"{n}, ma'lumotlaringiz tayyor. Tekshirib, yuboring.",coPriv13:"Ism, telefon va manzil buyurtma bilan birga yuboriladi va shu telefondagi profilingizda saqlanadi.",nameQ13:"Ismingiz nima?",nameP13:"Do'kon qo'ng'iroq qilganda sizga shu ism bilan murojaat qiladi.",save13:"Saqlash",saved13:"Saqlandi",cancel13:"Bekor qilish",later13:"Keyinroq",noName13:"Ism kiritilmagan",nOrd13:"Jami: {n} ta",out13:"Profildan chiqish",outOk13:"Profildan chiqdingiz",outP13:"Shu telefonda shu raqam bilan qayta kirsangiz, hammasi joyida bo'ladi.",inOk13:"Raqam tasdiqlandi",del13:"Ma'lumotlarimni o'chirish",delQ13:"Aniqmi? Yana bosing",delOk13:"Ma'lumotlaringiz shu telefondan o'chirildi",
  send12:'Buyurtmani yuborish',sending12:'Yuborilmoqda…',eSend12:"Buyurtma yuborilmadi. Internetni tekshirib, yana bosing: ikkinchi buyurtma paydo bo'lmaydi.",eSold12:"Siz rasmiylashtirguncha bitta kiyim kamayib qoldi. Savatni tekshiring.",left12:"Faqat {n} dona qoldi. Sonini kamaytiring.",
- doneH12:'Buyurtma yuborildi',doneP12:"Do'kon buyurtmani tasdiqlash uchun sizga qo'ng'iroq qiladi. Bu sahifada holat o'zi yangilanadi.",ordN12:'{r} buyurtma',num12:'Buyurtma raqami',copy12:'Nusxalash',numOk12:'Raqam nusxalandi',next12:"Do'kon qo'ng'irog'ini kutyapmiz",mine12:'Buyurtmalarim',track12:'Kuzatish',rep12:'Yana buyurtma berish',repNo12:"Bu kiyimlar hozir yo'q.",repSome12:"Hozir borlarini savatga qo'shdik.",
+ doneH12:'Buyurtma yuborildi',doneP12:"Do'kon buyurtmani tasdiqlash uchun sizga qo'ng'iroq qiladi. Bu sahifada holat o'zi yangilanadi.",ordN12:'Buyurtma {r}',num12:'Buyurtma raqami',copy12:'Nusxalash',numOk12:'Raqam nusxalandi',next12:"Do'kon qo'ng'irog'ini kuting",cpN14:'Raqamni nusxalash',pfEd14:"Ism va manzilni o'zgartirish",pfAdd14:"Ism va manzil qo'shish",came14:"Buyurtmangiz yetib borgan: {r}",cameP14:"Aloqa uzilgan edi, lekin buyurtmangiz yetib borgan. O'zgartirish kerak bo'lsa, do'kon qo'ng'iroq qilganda ayting.",mine12:'Buyurtmalarim',track12:'Kuzatish',rep12:'Yana buyurtma berish',repNo12:"Bu kiyimlar hozir yo'q.",repSome12:"Hozir borlarini savatga qo'shdik.",
  noOrd12:"Hali buyurtma yo'q",noOrdP12:"Buyurtmalaringiz va ularning holati shu yerda ko'rinadi.",keepN12:"Ro'yxat faqat shu telefonda saqlanadi.",gone12:"Bu buyurtma tizimda qolmagan: namoyish boshlang'ich holatga qaytarilgan.",goneS12:'Arxivda',demo12:"Bu namoyish: buyurtma haqiqiy do'konga bormaydi.",tp_packed:'Olib ketishga tayyor',tp_delivered:'Olib ketildi',sim11:"Hozir bor o'xshash kiyimlar",try11:'«Palto» yoki «kardigan» deb yozib ko‘ring.',pickM10:'Model tanlash',back10:'Orqaga',filter9:'Filtr',view9:"Ko'rinish",pickSize9:"O'lcham tanlash",emptyP9:"Kiyim qo'shsangiz, shu yerda ko'rinadi.",savedH9:"Hali hech narsa saqlanmagan",newH9:'Yangi kelganlar',all9:"Hammasini ko'rish",more9:'Yana'});
 I.sq7='<rect x="5" y="5" width="14" height="14"/>';
 const POP7={uz:['puxovik','palto','kardigan','shim','pidjak'],ru:['пуховик','пальто','кардиган','брюки','пиджак']};
@@ -1700,7 +1700,7 @@ function inst7(p){const sel=selOf(p),v=vOf(p,sel.color,sel.vid);
  if(p.models&&!sel.vid)return `<p>${t('instPick7')}</p>`;
  const rows=sizesOf(p,sel.color).map(s=>{const q=qtyOf(p,v,s),st=stOf(p,v,s);
   return `<li class="${st}${sel.size===s?' on':''}"><b>${s}</b><span>${st==='out'?t('instOut7'):q==null?t('instHas7'):st==='low'?t('instFew7',{q}):t('instNum7',{q})}</span></li>`}).join('');
- return `<ul class="inst7">${rows}</ul><p>${t('instP7',{a:esc(BIZ.addr[S.lang]),o:BIZ.open,c:BIZ.close})}</p><p class="hint">${t('instDemo7')}</p>`}
+ return `<ul class="inst7">${rows}</ul><p>${t('instP7',{a:adr(),o:BIZ.open,c:BIZ.close})}</p><p class="hint">${t('instDemo7')}</p>`}
 const _panel7=panelHTML;panelHTML=function(p){let h=_panel7(p);
  h=h.replace('</h1>',`</h1><p class="art7">${t('art7')}: <span>${artOf(p)}</span></p>`);
  h=h.replace('<div class="acc">',`<div class="acc"><details class="in7"${S7.io?' open':''}><summary data-a="inst7">${ic('store')}${t('inst7')}</summary>${inst7(p)}</details>`);
