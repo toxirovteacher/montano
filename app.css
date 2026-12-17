@@ -1264,6 +1264,8 @@ html.night .me13 small .ic{color:#E0C684}
 
 /* ================= V14 · after the first test on a real phone ================= */
 .nw{white-space:nowrap}
+/* the "not found" and empty-bag pages keep the side margin */
+.wrap.empty{padding-inline:var(--gut)}
 /* buttons in a row are equal and end where the cards end */
 .or12 .acts,.st-tx>.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-top:0}.st-tx>.acts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .or12 .acts .btn{padding-inline:8px}
